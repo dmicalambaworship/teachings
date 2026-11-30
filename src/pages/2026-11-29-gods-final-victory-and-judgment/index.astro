@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageToggle from '../../components/LanguageToggle.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const slug = '2026-11-29-gods-final-victory-and-judgment';
+const pageURL = new URL(`${base}${slug}/`, Astro.site ?? Astro.url).toString();
+const cover = `${base}${slug}-cover.jpg`;
+const coverAlt = 'Revelation 14: The Preview of God’s Final Victory and Judgment, beneath a beam of golden light';
+const qr = `${base}qr/${slug}.png`;
+const canvaPresentation = 'https://canva.link/dze7x6xgdmqmsj0';
+const facebookVideo = 'https://www.facebook.com/reel/1817646802806169';
+const translations = {
+  languageLabel: 'Wika',
+  languageAriaLabel: 'Wika ng pagbabasa',
+  coverLinkAria: 'Simulan ang Bible study tungkol sa Pahayag 14',
+  coverAlt: 'Pahayag 14: Paunang Tanaw sa Huling Tagumpay at Paghatol ng Diyos, sa ilalim ng sinag ng gintong liwanag',
+  navAria: 'Pangunahing navigation',
+  homeAria: 'Bumalik sa home page ng DMI Calamba City',
+  date: '29 Nobyembre 2026',
+  eyebrow: 'Until He Comes · Bible Study · Pahayag 14',
+  title: 'Paunang Tanaw sa Huling Tagumpay at Paghatol ng Diyos',
+  subtitle: 'Inihahanda tayo ng Diyos sa pagbabalik ni Jesus. Sundan natin ang Kordero at manatiling tapat hanggang sa wakas.',
+  heroVerse: 'Dito kailangan ang pagtitiis ng mga banal na sumusunod sa mga utos ng Diyos at nananatiling tapat kay Jesus.',
+  heroCitation: 'Pahayag 14:12 · paraphrase para sa study',
+  summaryAria: 'Buod ng Bible study',
+  themeLabel: 'Tema',
+  theme: 'Ipinapakita sa atin ng Diyos ang patutunguhan ng kasaysayan para magsisi tayo, sumamba sa Kanya, at manatiling tapat sa Kordero.',
+  keyLabel: 'Mga susing talata',
+  keyTexts: 'Pahayag 11:15 · Ang paghahari ni Cristo<br />Pahayag 14:1–5 · Ang mga sumusunod sa Kordero<br />Pahayag 14:6–13 · Babala at pagtitiis<br />Pahayag 14:14–20 · Ang dalawang pag-aani',
+  timeLabel: 'Tagal',
+  time: '40 minuto',
+  presentationLabel: 'Canva presentation',
+  presentationLink: 'Buksan ang mga slide',
+  serviceLabel: 'Sunday service',
+  serviceTime: 'Bahagi ng preaching sa recording: 00:58:05–01:47:00',
+  facebookLabel: 'Facebook Live',
+  facebookLink: 'Panoorin ang November 29 service sa Facebook',
+  discuss: 'Pag-usapan',
+  readyTitle: 'Maghanda sa pagbabalik ni Jesus',
+  ready1: 'Saan tayo nanggaling? Bakit tayo narito? Saan tayo patungo? Nilikha tayo ng Diyos, at sa pamamagitan ni Jesus ay inaanyayahan Niya tayong maging bahagi ng Kanyang pamilya. Tinitingnan natin ngayon ang ikatlong tanong. Ipinapakita sa Pahayag 14 kung saan patungo ang kasaysayan at kung paano tayo mamumuhay habang hinihintay natin ang Panginoon.',
+  ready2: 'Balikan natin ang nakita ni Juan. Nakilala niya si Jesus noong nagtuturo Siya, noong ipinako Siya sa krus, at pagkatapos Niyang mabuhay muli. Sa Pahayag 1, nakita niya ang Panginoon sa Kanyang kaluwalhatian. Sa mga sumunod na pangitain, ang Kordero ang karapat-dapat na magbukas ng balumbon. Bago pa natin basahin ang tungkol sa mga tatak, trumpeta, at halimaw, alam na natin kung sino ang may awtoridad sa mangyayari.',
+  readyQuestion: 'Kapag iniisip natin ang pagbabalik ni Jesus, paano binabago ng pagkakilala natin sa Kanya ang paghahanda natin ngayon?',
+  lambTitle: 'Sundan ang Kordero saanman Siya pumunta',
+  lambVerse: 'Sumusunod sila sa Kordero saanman Siya pumunta. Tinubos sila mula sa sangkatauhan bilang unang bunga para sa Diyos at sa Kordero.',
+  lambCitation: 'Pahayag 14:4 · paraphrase para sa study',
+  lamb1: 'Sa Pahayag 13, hinihingi ng halimaw ang pagsamba ng mga tao, at may epekto ang tanda nito sa pagbili at pagbenta. Sa Pahayag 14, nakita ni Juan ang Kordero sa Bundok ng Zion kasama ang 144,000. Nakasulat sa kanilang noo ang pangalan ng Ama, at umaawit sila ng bagong awit sa harap ng trono. Mga taong tinubos ng Diyos ang kasama ng Kordero.',
+  lamb2: 'May tanong kung sila rin ang 144,000 na tinatakan sa Pahayag 7. Malinaw sa Pahayag 14 kung paano sila namumuhay. Malinis sila, tapat sila sa Kordero, at walang pandaraya sa kanilang mga salita. Nakikita rin ba ang katapatan natin kay Jesus sa mga pangako, kuwento, at desisyong ginagawa natin kapag walang nakakakita?',
+  lambQuestion: 'Ano ang isang desisyon ngayong linggo kung saan maipapakita natin na sumusunod tayo sa Kordero, kahit may kapalit ang pagiging tapat?',
+  warningTitle: 'Pakinggan ang babala habang may panahon pang magsisi',
+  warning1: 'Tatlong anghel ang nagsasalita bago ang pag-aani. Ipinapahayag ng una ang walang hanggang mabuting balita sa bawat bansa, lahi, wika, at bayan. Tinatawag niya tayong magkaroon ng banal na takot sa Diyos, luwalhatiin Siya, at sambahin ang Lumikha ng langit at lupa. Sa pagbibigay ng babala bago ang paghatol, binibigyan tayo ng Diyos ng pagkakataong tumugon.',
+  warning2: 'Ipinapahayag ng ikalawang anghel ang pagbagsak ng Babilonia. Makikita sa mga susunod na kabanata ang pang-aakit ng luho, imoralidad, at kita mula sa pagsasamantala, pati ang pag-uusig sa bayan ng Diyos. Maaaring mukhang matatag ang ganitong sistema habang marami ang nakikinabang dito. Ipinapaalala ng pagbagsak nito na may pananagutan sa Diyos ang mga namumuhay sa ganitong paraan.',
+  warning3: 'Nagbabala ang ikatlong anghel sa mga sumasamba sa halimaw at tumatanggap ng tanda nito. Iinom sila sa saro ng poot ng Diyos, at walang pahinga ang kanilang paghihirap araw at gabi. Pag-isipan natin kung ano ang handa nating gawin para sa ginhawa o kabuhayan. Habang may panahon, talikuran natin ang kasalanang kinakapitan natin at ibalik sa Diyos ang ating pagsamba.',
+  warningQuestion: 'Ano ang nakasanayan nating palampasin dahil may pakinabang tayo rito? Paano tayo tumutugon sa panawagang sambahin ang Lumikha?',
+  enduranceTitle: 'Manatiling tapat habang naghihintay',
+  enduranceVerse: 'Mapalad ang mga namamatay na nasa Panginoon. Makapagpapahinga sila mula sa kanilang pagpapagal, at susunod sa kanila ang kanilang mga gawa.',
+  enduranceCitation: 'Pahayag 14:13 · paraphrase para sa study',
+  endurance1: 'Ang pagtitiis sa Pahayag 14:12 ay makikita sa patuloy na pagsunod sa mga utos ng Diyos at pananampalataya kay Jesus. May mga kapatid tayong inuusig dahil sa pananampalataya. Idalangin natin sila. Sa mga pagsubok na kinakaharap natin dito, patuloy tayong sumunod sa Panginoon kahit matagal bago magbago ang sitwasyon.',
+  endurance2: 'Pagkatapos ng babala tungkol sa mga walang pahinga, may pangako para sa mga namamatay na nasa Panginoon. May pahinga para sa kanila, at mahalaga sa Diyos ang kanilang mga gawa. Alam Niya ang bawat araw na pinili nilang maging tapat. Makakaasa rin tayo sa Kanya habang nagpapatuloy tayo sa pagsunod.',
+  enduranceQuestion: 'Sino ang maaari nating ipanalangin at samahan ngayong linggo habang nahihirapan siyang manatiling tapat kay Jesus?',
+  harvestTitle: 'Alalahanin kung sino ang maghahari sa wakas',
+  harvest1: 'Sa unang pag-aani, nakita ni Juan ang isang gaya ng Anak ng Tao na nakaupo sa puting ulap, may koronang ginto at may matalim na karit. Nang dumating ang takdang oras, inani ang lupa. Basahin natin ito bilang larawan ng pagtitipon sa mga taong sa Panginoon.',
+  harvest2: 'Sa ikalawang pag-aani, tinipon ng anghel ang mga hinog na ubas at inihagis sa pisaan ng poot ng Diyos. Niyurakan ang mga ubas sa labas ng lungsod. Ipinapakita ng bigat ng larawan kung gaano kaseryoso ang pagtanggi sa Diyos. Tapat din ang Diyos sa pangakong titipunin Niya ang Kanyang bayan.',
+  harvest3: 'Balikan natin ang Pahayag 11:15. Ang kaharian ng sanlibutan ay mapapasailalim sa ating Panginoon at sa Kanyang Cristo, at maghahari Siya magpakailanman. Ang Diyos na nagbababala ay banal, makatarungan, at mapagmahal. Ang Kordero ang magtatagumpay sa wakas. Dahil dito, maaari tayong magsisi at magtiwala sa Kanya ngayon.',
+  harvestQuestion: 'Paano binabago ng katiyakang maghahari si Jesus ang isang bagay na pinaghahandaan natin ngayon?',
+  responseSection: '06 · Isabuhay',
+  responseTitle: 'Mamuhay na handa sa pagbabalik ni Jesus',
+  respond: 'Tumugon',
+  step1: 'Basahin ang Pahayag 14:1–5. Pumili ng isang usapan o desisyon ngayong linggo kung saan kailangan mong maging tapat kahit mas madali ang magkompromiso.',
+  step2: 'Pansinin ang isang bagay na inaagawan ang Diyos ng puwang sa pagsamba mo. Aminin ito sa Kanya at gumawa ng isang hakbang ng pagsisisi habang may pagkakataon.',
+  step3: 'Ipanalangin ang isang taong nahihirapang sumunod kay Jesus. Basahin kasama niya ang Pahayag 14:12–13 kung maaari, at kamustahin siya ulit sa loob ng linggong ito.',
+  prayerSection: '07 · Manalangin',
+  prayerTitle: 'Panginoon, palakasin Mo kami habang naghihintay',
+  prayer: 'Ama, salamat sa pagbibigay Mo ng Pahayag para makapaghanda kami. May mga bagay pa kaming hindi lubos na nauunawaan, pero nagtitiwala kami sa Iyo. Tulungan Mo kaming magsisi at sundan si Jesus sa mga desisyong ginagawa namin araw-araw. Palakasin Mo kami sa pananampalataya, pag-asa, at pag-ibig. Nawa’y maging kalugud-lugod sa Iyo ang aming buhay habang hinihintay namin ang pagbabalik ng Panginoon. Amen.',
+  takeawayAria: 'Pangunahing aral ng Bible study',
+  takeawayLabel: 'Baunin ito',
+  takeaway: 'Ang Kordero ang magtatagumpay sa wakas. Habang may panahon, magsisi tayo, sumamba sa Diyos, at manatiling tapat kay Jesus.',
+  shareLabel: 'Ibahagi ang study',
+  shareTitle: 'Buksan sa ibang device',
+  shareBody: 'I-scan o i-download ang QR code para direktang mabuksan itong Bible study.',
+  downloadQr: 'I-download ang QR code',
+  qrLinkAria: 'Buksan itong Bible study',
+  qrAlt: 'QR code para sa Bible study tungkol sa Pahayag 14',
+  scriptureNotice: 'Ang mga sipi ng Kasulatan dito ay mga paraphrase para sa study. Basahin ang buong Pahayag 14 sa inyong Biblia, kasama ang Pahayag 1:12–18, 5:1–10, 7:1–8 at 11:15.',
+  footerTagline: 'Nagkakaisa kay Jesus. Hinuhubog ng Kanyang Salita.',
+};
+---
+
+<BaseLayout
+  title="The Preview of God’s Final Victory and Judgment | DMI Calamba City"
+  description="A Revelation 14 Bible study on following the Lamb, hearing God’s call to repent, and staying faithful as we await Christ’s return."
+  bodyClass="study-page"
+  socialImage={cover}
+  socialImageAlt={coverAlt}
+  socialImageWidth={2400}
+  socialImageHeight={1350}
+>
+  <a class="study-cover" href="#study" aria-label="Begin the Revelation 14 Bible study" data-i18n-aria-label="coverLinkAria">
+    <picture>
+      <source srcset={`${base}${slug}-cover-1280.webp 1280w, ${base}${slug}-cover-2400.webp 2400w`} sizes="100vw" type="image/webp" />
+      <img src={cover} width="2400" height="1350" alt={coverAlt} data-i18n-alt="coverAlt" decoding="async" fetchpriority="high" />
+    </picture>
+  </a>
+
+  <header class="study-hero" id="study">
+    <nav class="study-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
+      <a class="brand-lockup" href={base} aria-label="Return to DMI Calamba City home" data-i18n-aria-label="homeAria">
+        <img src={`${base}dmi-logo.jpg`} width="900" height="900" alt="" />
+        <span>DMI · Calamba City</span>
+      </a>
+      <LanguageToggle translations={translations} />
+      <span><time datetime="2026-11-29" data-i18n="date">29 November 2026</time></span>
+    </nav>
+    <div class="study-hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">Until He Comes · Bible Study · Revelation 14</p>
+      <h1 data-i18n="title">The Preview of God’s Final Victory and Judgment</h1>
+      <p class="study-subtitle" data-i18n="subtitle">God prepares us for Jesus’ return. Let us follow the Lamb and stay faithful to the end.</p>
+    </div>
+    <blockquote class="hero-scripture">
+      <p lang="en" data-i18n="heroVerse" data-i18n-lang>This calls for the endurance of the saints who keep God’s commands and remain faithful to Jesus.</p>
+      <cite lang="en" data-i18n="heroCitation" data-i18n-lang>Revelation 14:12 · study paraphrase</cite>
+    </blockquote>
+  </header>
+
+  <main class="study-content">
+    <aside class="study-aside" aria-label="Study summary" data-i18n-aria-label="summaryAria">
+      <div><span class="aside-label" data-i18n="themeLabel">Theme</span><p data-i18n="theme">God shows us where history is going so that we can repent, worship him, and remain faithful to the Lamb.</p></div>
+      <div><span class="aside-label" data-i18n="keyLabel">Key texts</span><p data-i18n="keyTexts">Revelation 11:15 · Christ’s reign<br />Revelation 14:1–5 · Those who follow the Lamb<br />Revelation 14:6–13 · Warning and endurance<br />Revelation 14:14–20 · The two harvests</p></div>
+      <div><span class="aside-label" data-i18n="timeLabel">Time</span><p data-i18n="time">40 minutes</p></div>
+      <div><span class="aside-label" data-i18n="presentationLabel">Canva presentation</span><a href={canvaPresentation} target="_blank" rel="noreferrer" data-i18n="presentationLink">Open the slides</a></div>
+      <div><span class="aside-label" data-i18n="serviceLabel">Sunday service</span><p data-i18n="serviceTime">Sermon segment in the recording: 00:58:05–01:47:00</p></div>
+      <div><span class="aside-label" data-i18n="facebookLabel">Facebook Live</span><a href={facebookVideo} target="_blank" rel="noreferrer" data-i18n="facebookLink">Watch the November 29 service on Facebook</a></div>
+    </aside>
+
+    <article class="study-article">
+      <section aria-labelledby="ready-title">
+        <p class="section-number">01</p>
+        <h2 id="ready-title" data-i18n="readyTitle">Get ready for Jesus’ return</h2>
+        <p data-i18n="ready1">Where did we come from? Why are we here? Where are we going? God made us, and through Jesus he invites us into his family. Now let us consider the third question. Revelation 14 gives us a preview of where history is going and shows us how to live as we wait for the Lord.</p>
+        <p data-i18n="ready2">Think about what John saw. He knew Jesus when he taught, when he was crucified, and after he rose. In Revelation 1, John sees the Lord in his glory. In the visions that follow, the Lamb is worthy to open the scroll. Before we even read about the seals, trumpets, and beasts, we know who has authority over what is to come.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="readyQuestion">When we think about Jesus’ return, how does what we know about him shape the way we prepare today?</p></div>
+      </section>
+
+      <section aria-labelledby="lamb-title">
+        <p class="section-number">02</p>
+        <h2 id="lamb-title" data-i18n="lambTitle">Follow the Lamb wherever he goes</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="lambVerse" data-i18n-lang>They follow the Lamb wherever he goes. They were redeemed from among humanity as firstfruits for God and the Lamb.</p>
+          <cite lang="en" data-i18n="lambCitation" data-i18n-lang>Revelation 14:4 · study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="lamb1">In Revelation 13, the beast demands worship, and its mark affects who can buy and sell. In Revelation 14, John sees the Lamb on Mount Zion with the 144,000. They bear the Father’s name on their foreheads and sing a new song before the throne. The people with the Lamb are those God has redeemed.</p>
+        <p data-i18n="lamb2">We may wonder whether these are the same 144,000 who were sealed in Revelation 7. Revelation 14 tells us plainly how they live. They are pure, loyal to the Lamb, and truthful in what they say. Do our promises, our stories, and our private decisions show that same loyalty to Jesus?</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="lambQuestion">What is one decision this week where we can show that we follow the Lamb, even if being honest costs us something?</p></div>
+      </section>
+
+      <section aria-labelledby="warning-title">
+        <p class="section-number">03</p>
+        <h2 id="warning-title" data-i18n="warningTitle">Hear the warning while there is time to repent</h2>
+        <p data-i18n="warning1">Three angels speak before the harvest. The first announces the eternal gospel to every nation, tribe, language, and people. He calls us to fear God, give him glory, and worship the One who made heaven and earth. In sounding the warning before judgment comes, God gives us time to respond.</p>
+        <p data-i18n="warning2">The second angel announces Babylon’s fall. In the chapters ahead, we see how Babylon entices people with luxury, immorality, and profit gained through exploitation. It also persecutes God’s people. A way of life like this can look secure while people benefit from it. Its fall reminds us that those who live that way answer to God.</p>
+        <p data-i18n="warning3">The third angel warns those who worship the beast and receive its mark. They will drink the cup of God’s wrath, and their torment gives them no rest day or night. Let us consider what we are willing to do for the sake of convenience or income. While there is time, let us turn from the sin we have been holding on to and give our worship back to God.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="warningQuestion">What have we learned to overlook because we benefit from it? How does the call to worship our Creator change our response?</p></div>
+      </section>
+
+      <section aria-labelledby="endurance-title">
+        <p class="section-number">04</p>
+        <h2 id="endurance-title" data-i18n="enduranceTitle">Stay faithful as we wait</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="enduranceVerse" data-i18n-lang>Blessed are those who die in the Lord. They will rest from their labors, and their deeds will follow them.</p>
+          <cite lang="en" data-i18n="enduranceCitation" data-i18n-lang>Revelation 14:13 · study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="endurance1">The endurance of Revelation 14:12 takes the form of continued obedience to God and faith in Jesus. Some of our brothers and sisters face persecution for their faith. Let us remember them in prayer. In the trials we face here, let us keep obeying the Lord even when our situation is slow to change.</p>
+        <p data-i18n="endurance2">After the warning about those who find no rest comes a promise to those who die in the Lord. They will rest, and their deeds matter to God. He knows every day they chose to be faithful. We can depend on him as we keep following Jesus, too.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="enduranceQuestion">Who can we pray for and walk alongside this week as they struggle to stay faithful to Jesus?</p></div>
+      </section>
+
+      <section aria-labelledby="harvest-title">
+        <p class="section-number">05</p>
+        <h2 id="harvest-title" data-i18n="harvestTitle">Remember who will reign in the end</h2>
+        <p data-i18n="harvest1">In the first harvest, John sees one like the Son of Man seated on a white cloud with a golden crown and a sharp sickle. When the appointed hour comes, he reaps the earth. Let us read this as a picture of the gathering of those who belong to the Lord.</p>
+        <p data-i18n="harvest2">In the second harvest, the angel gathers ripe grapes and casts them into the winepress of God’s wrath. The grapes are trampled outside the city. The severity of the image shows us how serious it is to reject God. The Lord is also faithful to gather his people as he has promised.</p>
+        <p data-i18n="harvest3">Return to Revelation 11:15. The kingdom of the world will belong to our Lord and his Christ, and he will reign forever. The God who warns us is holy, just, and loving. The final victory belongs to the Lamb. That is why we can repent and put our trust in him today.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="harvestQuestion">How does the certainty of Jesus’ reign change one thing we are preparing for right now?</p></div>
+      </section>
+
+      <section class="response-section" aria-labelledby="response-title">
+        <p class="section-number" data-i18n="responseSection">06 · Put it into practice</p>
+        <h2 id="response-title" data-i18n="responseTitle">Live ready for Jesus’ return</h2>
+        <ol class="response-steps">
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step1">Read Revelation 14:1–5. Choose one conversation or decision this week where you need to be honest even though it would be easier to compromise.</p></li>
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step2">Name one thing competing with God for your worship. Confess it to him and take one concrete step of repentance while you have the opportunity.</p></li>
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step3">Pray for someone who is finding it hard to follow Jesus. Read Revelation 14:12–13 with them if you can, and check in with them again this week.</p></li>
+        </ol>
+      </section>
+
+      <section class="closing-prayer" aria-labelledby="prayer-title">
+        <p class="section-number" data-i18n="prayerSection">07 · Pray</p>
+        <h2 id="prayer-title" data-i18n="prayerTitle">Lord, strengthen us as we wait</h2>
+        <p data-i18n="prayer">Father, thank you for giving us Revelation so we can prepare. There is much we still struggle to understand, but we trust you. Help us repent and follow Jesus in the decisions we make every day. Strengthen us in faith, hope, and love. May our lives be a fragrant offering to you as we wait for the Lord to return. Amen.</p>
+      </section>
+
+      <section class="takeaway" aria-label="Study takeaway" data-i18n-aria-label="takeawayAria">
+        <span data-i18n="takeawayLabel">Take this with you</span>
+        <p data-i18n="takeaway">The final victory belongs to the Lamb. While there is time, let us repent, worship God, and remain faithful to Jesus.</p>
+      </section>
+
+      <section class="qr-section" aria-labelledby="share-title">
+        <div>
+          <p class="section-number" data-i18n="shareLabel">Share the study</p>
+          <h2 id="share-title" data-i18n="shareTitle">Open on another device</h2>
+          <p data-i18n="shareBody">Scan or download the QR code to open this Bible study directly.</p>
+          <a class="text-link" href={qr} download={`dmi-${slug}-qr.png`} data-i18n="downloadQr">Download QR code</a>
+        </div>
+        <a class="qr-card" href={pageURL} aria-label="Open this Bible study" data-i18n-aria-label="qrLinkAria">
+          <img src={qr} width="720" height="720" alt="QR code for the Revelation 14 Bible study" data-i18n-alt="qrAlt" />
+        </a>
+      </section>
+      <p class="scripture-notice" lang="en" data-i18n="scriptureNotice" data-i18n-lang>Scripture excerpts here are study paraphrases. Read Revelation 14 in full in your Bible alongside Revelation 1:12–18, 5:1–10, 7:1–8, and 11:15.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a href={base}>DMI Calamba City</a>
+    <div class="site-footer-actions"><span data-i18n="footerTagline">Gathered around Jesus. Formed by his Word.</span><SocialLinks /></div>
+  </footer>
+</BaseLayout>
