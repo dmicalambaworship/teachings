@@ -26,6 +26,7 @@
 
 ### Bible Study — `src/pages/YYYY-MM-DD-slug/index.astro`
 
+- Date each study by the Sunday service when the message was preached. Use that date in the page header and homepage listing, and in the slug for new studies. Render the header date as a translated `<time class="study-date" datetime="YYYY-MM-DD" data-i18n="date">`.
 - Write in the preacher’s own pastoral voice, speaking directly to the reader. The Bible study carries the teaching itself; it must not read as an outside writer’s report about a separate sermon.
 - Teach, explain, invite, and pray directly: “Let us trust Jesus,” not “The sermon invites us to trust Jesus”; “Alalahanin natin,” not “Ipinaalala sa sermon.” Avoid “the preacher said,” “the sermon emphasized,” and accounts of how the service began or ended in the study’s teaching prose.
 - Use “we/us/our” for shared application and “I/my” for the preacher’s personal experiences already present in the source. Preserve their facts; never invent testimony or turn someone else’s experience into the preacher’s own.

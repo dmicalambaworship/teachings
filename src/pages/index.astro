@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 
 const base = import.meta.env.BASE_URL;
-const latestStudyPath = `${base}2026-11-29-gods-final-victory-and-judgment/`;
+const latestStudyPath = `${base}2026-12-06-remain-faithful/`;
+const november29StudyPath = `${base}2026-11-29-gods-final-victory-and-judgment/`;
 const november22StudyPath = `${base}2026-11-22-faithful-witness-unseen-victory/`;
 const november15StudyPath = `${base}2026-11-15-called-to-be-the-light/`;
 const november8StudyPath = `${base}2026-11-08-the-tribulation-period-begins/`;
@@ -57,8 +58,8 @@ const logoPath = `${base}dmi-logo.jpg`;
       <footer class="home-footer">
         <div class="home-feature-links">
           <a class="study-link" href={latestStudyPath}>
-            <span class="study-link-label">Latest Bible Study</span>
-            <span class="study-link-title">The Preview of God’s Final Victory and Judgment</span>
+            <span class="study-link-label">Latest Bible Study · <time datetime="2026-12-06">6 December 2026</time></span>
+            <span class="study-link-title">Remain Faithful · Until He Comes</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="study-link" href={songsPath}>
@@ -116,6 +117,16 @@ const logoPath = `${base}dmi-logo.jpg`;
       <ol class="home-study-list">
         <li>
           <a href={latestStudyPath}>
+            <time datetime="2026-12-06">6 December 2026</time>
+            <span class="home-study-copy">
+              <strong>Remain Faithful</strong>
+              <small>Until He Comes · Revelation 15–17</small>
+            </span>
+            <span class="home-study-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href={november29StudyPath}>
             <time datetime="2026-11-29">29 November 2026</time>
             <span class="home-study-copy">
               <strong>The Preview of God’s Final Victory and Judgment</strong>
@@ -226,7 +237,7 @@ const logoPath = `${base}dmi-logo.jpg`;
         </li>
         <li>
           <a href={anniversaryStudyPath}>
-            <time datetime="2026-09-14">14 September 2026</time>
+            <time datetime="2026-09-13">13 September 2026</time>
             <span class="home-study-copy">
               <strong>Dig Deep</strong>
               <small>In His Presence, Into the Overflow</small>

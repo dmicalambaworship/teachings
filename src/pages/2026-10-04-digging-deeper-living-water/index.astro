@@ -13,6 +13,7 @@ const logoPath = `${base}dmi-logo.jpg`;
 const qrPath = `${base}qr/2026-10-04-digging-deeper-living-water.png`;
 
 const translations = {
+  date: 'Linggo, 4 Oktubre 2026',
   languageLabel: `Wika`,
   languageAriaLabel: `Wika ng pagbabasa`,
   navAria: `Pangunahing navigation`,
@@ -136,7 +137,7 @@ const translations = {
     <nav class="study-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
       <a class="brand-lockup" href={base} aria-label="Return to DMI Calamba City home" data-i18n-aria-label="homeAria"><img src={logoPath} width="900" height="900" alt="" /><span>DMI · Calamba City</span></a>
       <LanguageToggle translations={translations} />
-      <span>04 October 2026</span>
+      <time class="study-date" datetime="2026-10-04" data-i18n="date">Sunday, 4 October 2026</time>
     </nav>
     <div class="study-hero-copy">
       <p class="eyebrow" data-i18n="eyebrow">Bible Study · John 4:1–42</p>

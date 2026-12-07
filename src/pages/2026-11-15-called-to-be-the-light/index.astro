@@ -13,7 +13,7 @@ const translations = {
   languageAriaLabel: 'Wika ng pagbabasa',
   navAria: 'Pangunahing navigation',
   homeAria: 'Bumalik sa DMI Calamba City home',
-  date: '15 Nobyembre 2026',
+  date: 'Linggo, 15 Nobyembre 2026',
   coverLinkAria: 'Simulan ang Called to Be the Light Bible study',
   coverImageAlt: 'Canva page 7: Called to Be the Light, Mateo 5:14–16, na may liwanag mula sa bahagyang bukas na pinto sa madilim na silid',
   eyebrow: 'Until He Comes · Bible Study · Mateo 5:14–16',
@@ -124,7 +124,7 @@ const translations = {
     <nav class="study-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
       <a class="brand-lockup" href={base} aria-label="Return to DMI Calamba City home" data-i18n-aria-label="homeAria"><img src={`${base}dmi-logo.jpg`} width="900" height="900" alt="" /><span>DMI · Calamba City</span></a>
       <LanguageToggle translations={translations} />
-      <span><time datetime="2026-11-15" data-i18n="date">15 November 2026</time></span>
+      <time class="study-date" datetime="2026-11-15" data-i18n="date">Sunday, 15 November 2026</time>
     </nav>
     <div class="study-hero-copy">
       <p class="eyebrow" data-i18n="eyebrow">Until He Comes · Bible Study · Matthew 5:14–16</p>

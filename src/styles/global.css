@@ -1449,6 +1449,15 @@ strong {
     display: none;
   }
 
+  .study-nav:has(> .study-date) {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .study-nav .study-date {
+    flex-basis: 100%;
+  }
+
   .language-switcher {
     position: static;
     margin-left: auto;

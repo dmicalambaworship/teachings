@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageToggle from '../../components/LanguageToggle.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const slug = '2026-12-06-remain-faithful';
+const pageURL = new URL(`${base}${slug}/`, Astro.site ?? Astro.url).toString();
+const cover = `${base}${slug}-cover.jpg`;
+const coverAlt = 'Until He Comes: Unveiling the Glorified Christ & the Final Victory';
+const qr = `${base}qr/${slug}.png`;
+const canvaPresentation = 'https://www.canva.com/design/DAHc5trJm4o/0tf0lKx7HrKw21_RHj8-dA/edit';
+const facebookVideo = 'https://www.facebook.com/DMICalamba/videos/1631713191499136';
+const translations = {
+  languageLabel: 'Wika',
+  languageAriaLabel: 'Wika ng pagbabasa',
+  coverLinkAria: 'Simulan ang Bible study na Remain Faithful',
+  coverAlt: 'Until He Comes: Ang niluwalhating Cristo at ang Kanyang huling tagumpay',
+  navAria: 'Pangunahing navigation',
+  homeAria: 'Bumalik sa home page ng DMI Calamba City',
+  date: 'Linggo, 6 Disyembre 2026',
+  eyebrow: 'Until He Comes · Bible Study · Pahayag 15–17',
+  title: 'Remain Faithful',
+  subtitle: 'Habang hinihintay natin ang pagbabalik ni Jesus, tumugon tayo sa awa ng Diyos sa pamamagitan ng pagsisisi, buong pusong pagsunod, at tapat na pagsamba.',
+  heroVerse: 'Darating Ako na parang magnanakaw. Mapalad ang nananatiling gising at nakadamit, para hindi siya lumakad nang hubad at mapahiya.',
+  heroCitation: 'Pahayag 16:15 · paraphrase para sa study',
+  summaryAria: 'Buod ng Bible study',
+  themeLabel: 'Tema',
+  theme: 'Matuwid ang paghatol ng Diyos. Dahil sa awa Niya sa atin sa pamamagitan ni Jesus, maaari tayong magsisi ngayon at manatiling tapat hanggang sa Kanyang pagbabalik.',
+  keyLabel: 'Mga susing talata',
+  keyTexts: 'Pahayag 15:1–8 · Ang templo at ang awit<br />Pahayag 16:1–21 · Ang pitong sisidlan at ang panawagang magbantay<br />Pahayag 17:3–6, 14, 16 · Babilonia at ang tagumpay ng Kordero',
+  timeLabel: 'Tagal',
+  time: '40 minuto',
+  presentationLabel: 'Canva presentation',
+  presentationLink: 'Buksan ang mga slide',
+  serviceLabel: 'Sunday service',
+  serviceTime: 'Bahagi ng preaching sa recording (00:58:00–01:30:38)',
+  facebookLabel: 'Facebook Live',
+  facebookLink: 'Panoorin ang December 6 service sa Facebook',
+  discuss: 'Pag-usapan',
+  bowlsTitle: 'Maghanda para sa pagdating ng Panginoon',
+  bowls1: 'Sa Pahayag 15, bumukas ang templo sa langit. Pitong anghel ang tumanggap ng mga gintong sisidlan na puno ng poot ng Diyos, at napuno ng usok ang templo dahil sa Kanyang kaluwalhatian at kapangyarihan. Mula sa templong iyon nanggaling ang utos na ibuhos ang mga sisidlan. Alalahanin natin kung sino ang may hawak ng lahat ng mangyayari.',
+  bowls2: 'Sundan natin ang pitong sisidlan sa Pahayag 16. Una, nagkasugat ang mga sumasamba sa halimaw. Ang ikalawa at ikatlo ay ibinuhos sa dagat at sa mga ilog at bukal, na naging dugo. Ang ikaapat ay nagdala ng matinding init mula sa araw, at ang ikalima ay nagpadilim sa kaharian ng halimaw. Sa ikaanim, natuyo ang Eufrates at tinipon ng mga mapanlinlang na espiritu ang mga hari sa Armagedon. Sa ikapito, nagpahayag ang tinig mula sa trono na naganap na ang lahat. Yumanig ang lupa, nawasak ang mga lungsod, at bumagsak ang malalaking tipak ng yelo.',
+  bowls3: 'Isipin nating bumili tayo ng bukid para may mapagkunan tayo ng pagkain sa panahon ng krisis. Paano kung pati ang tubig na iniinom natin at ipinandidilig sa mga pananim ay naging dugo? Makikita natin dito kung hanggang saan lang ang kaya ng paghahanda natin. Ang hinihingi sa atin ng Panginoon ay ihanda ang ating puso para sa Kanyang pagbabalik.',
+  bowlsQuestion: 'Kapag nag-aalala tayo sa hinaharap, ano ang una nating inihahanda? Anong desisyon ngayon ang makatutulong sa atin na maging handang humarap kay Jesus?',
+  repentTitle: 'Tumugon sa kabutihan ng Diyos at magsisi',
+  repentVerse: 'Inaakay ka ng kabutihan ng Diyos sa pagsisisi. Sa pagpapatigas ng puso mo at pagtangging magsisi, nag-iipon ka ng poot para sa araw ng matuwid na paghatol ng Diyos.',
+  repentCitation: 'Roma 2:4–5 · paraphrase para sa study',
+  repent1: 'Sa Pahayag 16:9, 11, at 21, alam ng mga tao kung sino ang nagpadala ng mga salot. Kahit dumaan sila sa matinding init, kadiliman, at pagbagsak ng yelo, patuloy nilang nilapastangan ang Diyos. Paano nila nalalamang may Diyos at tumatanggi pa rin silang magsisi? May ilan sa atin na ganyan din dati. Dahil sa grasya ng Panginoon, narito tayo ngayon at maaari tayong manumbalik sa Kanya.',
+  repent2: 'Ang pagsisisi ay pagtalikod sa kasalanan at pagbalik sa Diyos para sundin ang Kanyang kalooban. Mabagal Siyang magalit at sagana ang Kanyang tapat na pag-ibig (Awit 103:8). Kaya binabasa natin ang Kasulatan. Nais nating malaman kung ano ang gusto ng Diyos para maisabuhay natin ito.',
+  repentExample: 'May konkretong anyo ang pagsuko. Tinatalikuran natin ang pagnanasa at pornograpiya, kahit pangkaraniwan na ang mga ito sa mga nakakasama natin sa school o sa trabaho. Tingnan din natin kung saan napupunta ang oras natin. Kung nakakapaglaan tayo ng maraming oras sa paglalaro o pag-scroll sa social media, gaano karaming oras ang inilalaan natin sa panalangin at pagbabasa ng Salita ng Diyos?',
+  repentQuestion: 'Saang bahagi ng buhay natin tayo nasusunod kahit malinaw sa atin ang kalooban ng Diyos? Anong nakasanayan natin ang babaguhin natin ngayong linggo bilang hakbang ng pagsisisi?',
+  justiceTitle: 'Magtiwala sa Diyos na matuwid at maawain',
+  justiceVerse: 'Panginoong Diyos na Makapangyarihan sa lahat, totoo at matuwid ang Iyong mga hatol.',
+  justiceCitation: 'Pahayag 16:7 · paraphrase para sa study',
+  justice1: 'Matapos maging dugo ang mga ilog at bukal, ipinahayag ng anghel na matuwid ang Diyos. Dumanak ang dugo ng Kanyang mga banal at mga propeta, at pinanagot Niya ang mga pumatay sa kanila. Mula sa altar, may tumugon din na totoo at matuwid ang paghatol ng Diyos. Nakikita Niya ang kasamaan at pinapanagot Niya ang gumagawa nito.',
+  justiceCourtroom: 'Isipin natin ang isang taong napatunayang nagkasala sa pagpatay. Pinalaya siya ng hukom dahil gusto nitong magpakabait. Matatawag ba nating makatarungan ang pasyang iyon? Naipakita ba ng hukom ang malasakit sa mga taong nasaktan? Sa paghatol ng Diyos, pinapanagot Niya ang gumawa ng masama.',
+  justice2: 'Madalas nating marinig, “Deserve ko itong trip sa Japan o sa Europe. Pinaghirapan ko ito.” Pero kapag kaharap natin ang Diyos, kasama rin ako sa mga may kasalanan at nangangailangan ng awa. Kamatayan ang kabayaran ng kasalanan, at buhay na walang hanggan kay Cristo Jesus ang kaloob ng Diyos (Roma 6:23). Si Jesus ang nagbayad para sa ating mga kasalanan. Sa pagsampalataya sa Kanya, tinatanggap natin ang kapatawaran at buhay na ipinangako Niya (Juan 3:16). Kaya umaawit tayo sa Panginoon nang may pasasalamat.',
+  justiceQuestion: 'Sa Pahayag 16:5–7, ano ang kinikilala ng anghel at ng tinig mula sa altar tungkol sa Diyos? Paano tayo tinutulungang magpasalamat sa ginawa ni Jesus kapag tinatanggap nating may pananagutan din tayo sa Diyos?',
+  babylonTitle: 'Ibigay sa Diyos ang buong puso natin',
+  babylon1: 'Sa Pahayag 17, nakasakay sa pulang halimaw ang babaeng tinatawag na Babilonia. May suot siyang ginto, mamahaling bato, at perlas, at hawak niya ang isang gintong tasa na puno ng karumihan. Lasing siya sa dugo ng mga tapat kay Jesus. Larawan ang Babilonia ng makamundong sistemang nang-aakit sa pamamagitan ng yaman at impluwensiya habang nilalabanan ang Diyos at ang Kanyang bayan. Panandalian ang kapangyarihan niya. Sa talata 16, ang halimaw at ang mga sungay mismo ang bumaling laban sa kanya.',
+  babylon2: 'Minsan, pinag-usapan namin ng anak ko ang integridad. Sabi ko sa kanya, iisa ang pagkatao natin saan man tayo naroon. Isipin kung gaano kadaling magsalita nang mabait sa church tapos pag-uwi ay murahin ang mga kasama natin sa bahay. Nakikita rin ba sa bahay ang kabutihang ipinapakita natin sa church? Dapat makita rin ang parehong integridad sa school at sa trabaho.',
+  babylonChallenge: 'May mga pagkakataong parang normal na lang sa paligid natin ang pandaraya at korapsyon. Mananatili akong tapat sa Diyos kahit walang nakakakita o pumupuri sa akin. Isa lang ang maaari nating paglingkuran, ang Diyos o ang pera (Mateo 6:24). Kapag kailangan nating mamili sa pagitan ng pakinabang at pagsunod sa Kanya, kaninong approval ang hinahanap natin?',
+  babylonQuestion: 'Sa bahay, school, o trabaho, saan pinakamahirap ipakita ang parehong integridad na gusto nating makita sa atin sa church? Ano ang isang paraan para maging tapat doon ngayong linggo?',
+  watchTitle: 'Magbantay at umasa sa tagumpay ng Kordero',
+  watchVerse: 'Ang Kordero ang magtatagumpay dahil Siya ang Panginoon ng mga panginoon at Hari ng mga hari. Kasama Niya ang mga tinawag, pinili, at tapat.',
+  watchCitation: 'Pahayag 17:14 · paraphrase para sa study',
+  watch1: 'Sa gitna ng pagtitipon ng mga hari para sa labanan, tinatawag tayo ni Jesus na magbantay (Pahayag 16:15). Talo tayo kapag kinakalaban natin ang Diyos. Kaya habang may pagkakataon, tumugon tayo sa Kanyang awa at manumbalik sa Kanya. Hindi natin alam kung kailan babalik si Jesus. Paano tayo magiging handa? Manampalataya tayo sa Kanya at isuko natin ang ating buhay.',
+  watchReflection: 'May ilan sa atin na matagal nang sumusunod sa Panginoon at nagkakamali pa rin paminsan-minsan. Hilingin natin sa Banal na Espiritu na gamitin ang Kasulatan para ipakita sa atin ang mga salita at gawa na itinatago natin at iniisip nating ayos lang. Humingi tayo ng lakas na talikuran ang mga iyon. Kasama rin sa pagsuko ang pagtatanong sa Diyos kung ano ang nais Niya para sa atin at sa mga taong nasa paligid natin, pati sa pagpapalaki natin ng ating mga pamilya.',
+  watch2: 'Tingnan din natin ang mga nagtagumpay laban sa halimaw sa Pahayag 15:2–4. Nakatayo sila sa tabi ng dagat na parang salamin at umaawit ng awit ni Moises at ng Kordero. Pinupuri nila ang dakila at matuwid na mga gawa ng Diyos. Ito ang inaasam natin habang sumusunod tayo kay Jesus ngayon. Nais nating makasama ang matagumpay na Kordero bilang mga tinawag, pinili, at nanatiling tapat sa Kanya.',
+  watchQuestion: 'Anong gusto mong ipakita sa iyo ng Banal na Espiritu tungkol sa mga sinasabi o ginagawa mo kapag walang ibang nakakakita? Paano mo ilalaan ang oras mo para mapakinggan Siya sa Kasulatan at panalangin?',
+  responseSection: '06 · Isabuhay',
+  responseTitle: 'Pumili ng isang hakbang ng katapatan ngayong linggo',
+  responseIntro: 'Kausapin muna natin ang Panginoon. Kung namuhay tayong malayo sa Kanya, maaari tayong manalangin ngayon, “Panginoon, pinipili kong sumunod sa Iyo.” Kung matagal na tayong sumusunod at may bahagi ng buhay nating kinakapitan pa rin natin, isuko natin ulit iyon sa Kanya.',
+  respond: 'Tumugon',
+  step1: 'Basahin ang Roma 2:4–5. Aminin sa Diyos ang isang kasalanang kinukunsinti mo, tanggapin ang Kanyang kapatawaran, at gumawa ng isang hakbang para talikuran ito.',
+  step2: 'Pumili ng isang desisyon sa bahay, sa school, o sa trabaho kung saan may kapalit ang pagiging tapat. Bago ka magdesisyon, hilingin sa Diyos na bigyan ka ng lakas ng loob na sundin Siya.',
+  step3: 'Gamitin para sa Kasulatan at panalangin ang isang oras sa araw na karaniwan mong ginugugol sa pag-scroll o paglalaro. Magsimula sa Pahayag 16:15 at hilingin sa Banal na Espiritu na tulungan kang isabuhay ito.',
+  prayerSection: '07 · Manalangin',
+  prayerTitle: 'Panginoon, tulungan Mo kaming manatiling tapat',
+  prayer: 'Ama, salamat sa Iyong awa at sa kapatawarang ibinigay Mo sa amin sa pamamagitan ni Jesus. Banal na Espiritu, ipakita Mo sa amin ang mga salita at gawa na itinatago namin. Tulungan Mo kaming magsisi, tanggapin ang Iyong pag-ibig, at piliin ang Iyong kalooban. Panginoong Jesus, maghari Ka sa aming buhay, sa aming mga pamilya, at sa aming church. Palakasin Mo kaming manatiling tapat hanggang sa Iyong pagbabalik. Amen.',
+  takeawayAria: 'Pangunahing aral ng Bible study',
+  takeawayLabel: 'Baunin ito',
+  takeaway: 'Tinuturuan tayo ng awa ng Diyos na magsisi ngayon. Magbantay tayo at manatiling tapat kay Jesus, ang Korderong magtatagumpay.',
+  shareLabel: 'Ibahagi ang study',
+  shareTitle: 'Buksan sa ibang device',
+  shareBody: 'I-scan o i-download ang QR code para direktang mabuksan itong Bible study.',
+  downloadQr: 'I-download ang QR code',
+  qrLinkAria: 'Buksan itong Bible study',
+  qrAlt: 'QR code para sa Bible study na Remain Faithful',
+  scriptureNotice: 'Ang mga sipi ng Kasulatan dito ay mga paraphrase para sa study. Basahin ang buong Pahayag 15–17 sa inyong Biblia, kasama ang Awit 103:8, Mateo 6:24, Juan 3:16, at Roma 2:4–5 at 6:23.',
+  footerTagline: 'Nagkakaisa kay Jesus. Hinuhubog ng Kanyang Salita.',
+};
+---
+
+<BaseLayout
+  title="Remain Faithful: Until He Comes | DMI Calamba City"
+  description="A Revelation 15–17 Bible study on God’s justice and mercy, wholehearted repentance, and staying faithful as we await Jesus’ return."
+  bodyClass="study-page"
+  socialImage={cover}
+  socialImageAlt={coverAlt}
+  socialImageWidth={2400}
+  socialImageHeight={1350}
+>
+  <a class="study-cover" href="#study" aria-label="Begin the Remain Faithful Bible study" data-i18n-aria-label="coverLinkAria">
+    <picture>
+      <source srcset={`${base}${slug}-cover-1280.webp 1280w, ${base}${slug}-cover-2400.webp 2400w`} sizes="100vw" type="image/webp" />
+      <img src={cover} width="2400" height="1350" alt={coverAlt} data-i18n-alt="coverAlt" decoding="async" fetchpriority="high" />
+    </picture>
+  </a>
+
+  <header class="study-hero" id="study">
+    <nav class="study-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
+      <a class="brand-lockup" href={base} aria-label="Return to DMI Calamba City home" data-i18n-aria-label="homeAria">
+        <img src={`${base}dmi-logo.jpg`} width="900" height="900" alt="" />
+        <span>DMI · Calamba City</span>
+      </a>
+      <LanguageToggle translations={translations} />
+      <time class="study-date" datetime="2026-12-06" data-i18n="date">Sunday, 6 December 2026</time>
+    </nav>
+    <div class="study-hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">Until He Comes · Bible Study · Revelation 15–17</p>
+      <h1 data-i18n="title">Remain Faithful</h1>
+      <p class="study-subtitle" data-i18n="subtitle">As we wait for Jesus to return, let us respond to God’s mercy with repentance, wholehearted obedience, and faithful worship.</p>
+    </div>
+    <blockquote class="hero-scripture">
+      <p lang="en" data-i18n="heroVerse" data-i18n-lang>I am coming like a thief. Blessed are those who stay awake and keep their clothes on, so they do not walk around naked and ashamed.</p>
+      <cite lang="en" data-i18n="heroCitation" data-i18n-lang>Revelation 16:15 · study paraphrase</cite>
+    </blockquote>
+  </header>
+
+  <main class="study-content">
+    <aside class="study-aside" aria-label="Study summary" data-i18n-aria-label="summaryAria">
+      <div><span class="aside-label" data-i18n="themeLabel">Theme</span><p data-i18n="theme">God’s judgment is just. Because he has shown us mercy through Jesus, we can repent today and remain faithful until he comes.</p></div>
+      <div><span class="aside-label" data-i18n="keyLabel">Key texts</span><p data-i18n="keyTexts">Revelation 15:1–8 · The temple and the song<br />Revelation 16:1–21 · The seven bowls and the call to stay awake<br />Revelation 17:3–6, 14, 16 · Babylon and the Lamb’s victory</p></div>
+      <div><span class="aside-label" data-i18n="timeLabel">Time</span><p data-i18n="time">40 minutes</p></div>
+      <div><span class="aside-label" data-i18n="presentationLabel">Canva presentation</span><a href={canvaPresentation} target="_blank" rel="noreferrer" data-i18n="presentationLink">Open the slides</a></div>
+      <div><span class="aside-label" data-i18n="serviceLabel">Sunday service</span><p data-i18n="serviceTime">Sermon segment in the recording (00:58:00–01:30:38)</p></div>
+      <div><span class="aside-label" data-i18n="facebookLabel">Facebook Live</span><a href={facebookVideo} target="_blank" rel="noreferrer" data-i18n="facebookLink">Watch the December 6 service on Facebook</a></div>
+    </aside>
+
+    <article class="study-article">
+      <section aria-labelledby="bowls-title">
+        <p class="section-number">01</p>
+        <h2 id="bowls-title" data-i18n="bowlsTitle">Prepare for the Lord’s coming</h2>
+        <p data-i18n="bowls1">In Revelation 15, the temple in heaven opens. Seven angels receive golden bowls filled with God’s wrath, and smoke from his glory and power fills the temple. The command to pour out the bowls comes from that temple. Let us remember who is in charge of all that follows.</p>
+        <p data-i18n="bowls2">Follow the seven bowls in Revelation 16. The first brings sores on those who worship the beast. The second and third turn the sea and the rivers and springs to blood. The fourth brings scorching heat from the sun, and the fifth darkens the beast’s kingdom. At the sixth, the Euphrates dries up and deceiving spirits gather the kings at Armageddon. At the seventh, the voice from the throne announces that it is done. The earth shakes, cities fall, and great hailstones come down.</p>
+        <p data-i18n="bowls3">Imagine buying a farm so we will have food in a crisis. What happens if the water we drink and use to irrigate our crops turns to blood? Even a plan like that depends on water. The Lord asks us to prepare our hearts for his return.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="bowlsQuestion">When we worry about the future, what do we prepare for first? What choice today would help us be ready to meet Jesus?</p></div>
+      </section>
+
+      <section aria-labelledby="repent-title">
+        <p class="section-number">02</p>
+        <h2 id="repent-title" data-i18n="repentTitle">Let God’s kindness lead us to repent</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="repentVerse" data-i18n-lang>God’s kindness leads you to repentance. By hardening your heart and refusing to repent, you are storing up wrath for the day of God’s righteous judgment.</p>
+          <cite lang="en" data-i18n="repentCitation" data-i18n-lang>Romans 2:4–5 · study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="repent1">In Revelation 16:9, 11, and 21, the people recognize who sent the plagues. Through scorching heat, darkness, and hail, they keep cursing God. How can they know there is a God and still refuse to repent? Some of us used to respond the same way. We are here by the Lord’s grace, and today we can turn back to him.</p>
+        <p data-i18n="repent2">To repent is to turn from sin and come back to God to do his will. He is slow to anger and abounds in steadfast love (Psalm 103:8). This is why we read Scripture. We want to know what God desires so we can put it into practice.</p>
+        <p data-i18n="repentExample">Surrender takes concrete form. We turn away from lust and pornography even when people around us at school or work treat them as ordinary. Look also at where our time goes. If we can spend hours gaming or scrolling through social media, how much time are we making for prayer and God’s Word?</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="repentQuestion">Where do we insist on having our own way even when we know what God desires? What habit could we change this week as a step of repentance?</p></div>
+      </section>
+
+      <section aria-labelledby="justice-title">
+        <p class="section-number">03</p>
+        <h2 id="justice-title" data-i18n="justiceTitle">Trust the God who is just and merciful</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="justiceVerse" data-i18n-lang>Lord God Almighty, true and righteous are your judgments.</p>
+          <cite lang="en" data-i18n="justiceCitation" data-i18n-lang>Revelation 16:7 · study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="justice1">After the rivers and springs turn to blood, the angel declares that God is just. The blood of his holy people and prophets was shed, and God holds their killers accountable. From the altar comes the same affirmation that God’s judgments are true and right. He sees the harm that has been done and calls those who did it to account.</p>
+        <p data-i18n="justiceCourtroom">Imagine a judge who lets someone convicted of murder go free because the judge wants to be kind. Would we call that decision just? Where is the care for the people who were harmed? When God judges, he holds those who do wrong accountable.</p>
+        <p data-i18n="justice2">We often hear someone say, “I deserve that trip to Japan or Europe. I worked hard for it.” When I stand before God, I too have sinned and need mercy. The wages of sin is death, and God’s gift is eternal life in Christ Jesus (Romans 6:23). Jesus paid for our sins. Through faith in him, we receive forgiveness and the life he promised (John 3:16). That is why we sing to the Lord with gratitude.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="justiceQuestion">What do the angel and the voice from the altar recognize about God in Revelation 16:5–7? How does admitting that we also answer to God help us give thanks for what Jesus has done?</p></div>
+      </section>
+
+      <section aria-labelledby="babylon-title">
+        <p class="section-number">04</p>
+        <h2 id="babylon-title" data-i18n="babylonTitle">Give God our undivided loyalty</h2>
+        <p data-i18n="babylon1">In Revelation 17, the woman called Babylon rides a scarlet beast. She wears gold, jewels, and pearls, and holds a golden cup full of impurity. She is drunk with the blood of those who are faithful to Jesus. Babylon pictures a worldly system that draws people in with wealth and influence while opposing God and his people. Her power is short-lived. In verse 16, the beast and the horns themselves turn against her.</p>
+        <p data-i18n="babylon2">My son and I once talked about integrity. I told him it means being the same person wherever we go. Think how easily we can speak kindly at church and then go home and curse at the people we live with. Do the people at home see the kindness we show at church? That same integrity should carry through at school and at work.</p>
+        <p data-i18n="babylonChallenge">Sometimes dishonesty and corruption seem normal around us. I will keep my integrity before God even when no one is watching or praising me. We can serve only one master, God or money (Matthew 6:24). When we have to choose between personal gain and obedience, whose approval are we looking for?</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="babylonQuestion">Where at home, school, or work is it hardest to show the same integrity we want people to see at church? What is one way we can be faithful there this week?</p></div>
+      </section>
+
+      <section aria-labelledby="watch-title">
+        <p class="section-number">05</p>
+        <h2 id="watch-title" data-i18n="watchTitle">Stay awake and look to the Lamb’s victory</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="watchVerse" data-i18n-lang>The Lamb will overcome because he is Lord of lords and King of kings. With him are those who are called, chosen, and faithful.</p>
+          <cite lang="en" data-i18n="watchCitation" data-i18n-lang>Revelation 17:14 · study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="watch1">As the kings gather for battle, Jesus calls us to stay awake (Revelation 16:15). Fighting against God is a losing battle. While we have the opportunity, let us respond to his mercy and come back to him. We do not know when Jesus will return. How do we get ready? We put our faith in him and surrender our lives.</p>
+        <p data-i18n="watchReflection">Some of us have followed the Lord for a long time and still fail from time to time. Let us ask the Holy Spirit to speak through Scripture and show us the words and actions we excuse in private. Ask him for the strength to turn away from them. Surrender also means asking what God desires for us and the people around us, even in the way we raise our families.</p>
+        <p data-i18n="watch2">Look also at those who overcame the beast in Revelation 15:2–4. They stand beside the glassy sea and sing the song of Moses and of the Lamb. They praise God for his great and righteous deeds. This is what we look forward to as we follow Jesus today. We want to stand with the victorious Lamb among those he calls his chosen and faithful ones.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="watchQuestion">What would you ask the Holy Spirit to show you about what you say or do when no one else is watching? When will you make time to listen through Scripture and prayer?</p></div>
+      </section>
+
+      <section class="response-section" aria-labelledby="response-title">
+        <p class="section-number" data-i18n="responseSection">06 · Put it into practice</p>
+        <h2 id="response-title" data-i18n="responseTitle">Take one faithful step this week</h2>
+        <p data-i18n="responseIntro">Start by speaking to the Lord. If we have been living far from him, we can pray today, “Lord, I choose to follow you.” If we have walked with him for years and there is an area of life we are still holding on to, let us surrender it to him again.</p>
+        <ol class="response-steps">
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step1">Read Romans 2:4–5. Confess one sin you have been excusing, receive God’s forgiveness, and take one step to turn away from it.</p></li>
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step2">Choose a decision at home, school, or work where honesty may cost you something. Before you decide, ask God for courage to obey him.</p></li>
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step3">Use a time you normally spend scrolling or gaming for Scripture and prayer. Start with Revelation 16:15 and ask the Holy Spirit to help you put it into practice.</p></li>
+        </ol>
+      </section>
+
+      <section class="closing-prayer" aria-labelledby="prayer-title">
+        <p class="section-number" data-i18n="prayerSection">07 · Pray</p>
+        <h2 id="prayer-title" data-i18n="prayerTitle">Lord, help us remain faithful</h2>
+        <p data-i18n="prayer">Father, thank you for your mercy and for the forgiveness you give us through Jesus. Holy Spirit, show us the words and actions we keep hidden. Help us repent, receive your love, and choose your will. Lord Jesus, rule over our lives, our families, and our church. Strengthen us to remain faithful until you come. Amen.</p>
+      </section>
+
+      <section class="takeaway" aria-label="Study takeaway" data-i18n-aria-label="takeawayAria">
+        <span data-i18n="takeawayLabel">Take this with you</span>
+        <p data-i18n="takeaway">God’s mercy leads us to repent today. Let us stay awake and remain faithful to Jesus, the Lamb who will prevail.</p>
+      </section>
+
+      <section class="qr-section" aria-labelledby="share-title">
+        <div>
+          <p class="section-number" data-i18n="shareLabel">Share the study</p>
+          <h2 id="share-title" data-i18n="shareTitle">Open on another device</h2>
+          <p data-i18n="shareBody">Scan or download the QR code to open this Bible study directly.</p>
+          <a class="text-link" href={qr} download={`dmi-${slug}-qr.png`} data-i18n="downloadQr">Download QR code</a>
+        </div>
+        <a class="qr-card" href={pageURL} aria-label="Open this Bible study" data-i18n-aria-label="qrLinkAria">
+          <img src={qr} width="720" height="720" alt="QR code for the Remain Faithful Bible study" data-i18n-alt="qrAlt" />
+        </a>
+      </section>
+      <p class="scripture-notice" lang="en" data-i18n="scriptureNotice" data-i18n-lang>Scripture excerpts here are study paraphrases. Read Revelation 15–17 in full in your Bible alongside Psalm 103:8, Matthew 6:24, John 3:16, and Romans 2:4–5 and 6:23.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a href={base}>DMI Calamba City</a>
+    <div class="site-footer-actions"><span data-i18n="footerTagline">Gathered around Jesus. Formed by his Word.</span><SocialLinks /></div>
+  </footer>
+</BaseLayout>
