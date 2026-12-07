@@ -13,6 +13,7 @@ const logoPath = `${base}dmi-logo.jpg`;
 const qrPath = `${base}qr/${slug}.png`;
 
 const translations = {
+  date: 'Linggo, 25 Oktubre 2026',
   languageLabel: `Wika`,
   languageAriaLabel: `Wika ng pagbabasa`,
   navAria: `Pangunahing navigation`,
@@ -121,7 +122,7 @@ const translations = {
   <header class="study-hero" id="study">
     <nav class="study-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
       <a class="brand-lockup" href={base} aria-label="Return to DMI Calamba City home" data-i18n-aria-label="homeAria"><img src={logoPath} width="900" height="900" alt="" /><span>DMI · Calamba City</span></a>
-      <LanguageToggle translations={translations} /><span>25 October 2026</span>
+      <LanguageToggle translations={translations} /><time class="study-date" datetime="2026-10-25" data-i18n="date">Sunday, 25 October 2026</time>
     </nav>
     <div class="study-hero-copy"><p class="eyebrow" data-i18n="eyebrow">Bible Study · Revelation 3:1–22</p><h1 data-i18n="title">The 7 Churches — Part 2</h1><p class="study-subtitle" data-i18n="subtitle">Wake up, remain faithful, and depend on Christ until he comes</p></div>
     <blockquote class="hero-scripture"><p lang="en" data-i18n="heroScripture" data-i18n-lang>“He who has an ear, let him hear what the Spirit says to the churches.”</p><cite lang="en" data-i18n="heroCitation" data-i18n-lang>Revelation 3:22 · ESV</cite></blockquote>
