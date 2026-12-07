@@ -28,6 +28,14 @@ const podcastPath = `${base}podcast/`;
 const specialsPath = `${base}specials/`;
 const eventsPath = `${base}events/`;
 const logoPath = `${base}dmi-logo.jpg`;
+const heroBackgroundPhotos = [
+  `${base}home-hero/hero-01.webp`,
+  `${base}home-hero/hero-02.webp`,
+  `${base}home-hero/hero-03.webp`,
+  `${base}home-hero/hero-04.webp`,
+  `${base}home-hero/hero-05.webp`,
+  `${base}home-hero/hero-06.webp`,
+];
 ---
 
 <BaseLayout
@@ -41,6 +49,43 @@ const logoPath = `${base}dmi-logo.jpg`;
 >
   <main>
     <section class="home-shell" aria-labelledby="site-title">
+      <img
+        class="home-hero-photo"
+        src={heroBackgroundPhotos[0]}
+        width="720"
+        height="540"
+        decoding="async"
+        fetchpriority="high"
+        alt=""
+        aria-hidden="true"
+        data-hero-photos={JSON.stringify(heroBackgroundPhotos)}
+      />
+      <script is:inline>
+        (() => {
+          const photo = document.querySelector('.home-hero-photo');
+          if (!photo) return;
+          let photos = [];
+          try {
+            photos = JSON.parse(photo.getAttribute('data-hero-photos') || '[]');
+          } catch {
+            return;
+          }
+          if (photos.length < 2) return;
+          let nextIndex = Math.floor(Math.random() * photos.length);
+          try {
+            const storageKey = 'dmi-home-hero-photo';
+            const prev = Number.parseInt(localStorage.getItem(storageKey) || '', 10);
+            nextIndex = Number.isInteger(prev) ? (prev + 1) % photos.length : 0;
+            localStorage.setItem(storageKey, String(nextIndex));
+          } catch {
+            // Fall back to a random photo when storage is unavailable.
+          }
+          const nextSrc = photos[nextIndex];
+          if (nextSrc && photo.getAttribute('src') !== nextSrc) {
+            photo.setAttribute('src', nextSrc);
+          }
+        })();
+      </script>
       <div class="home-glow" aria-hidden="true"></div>
 
       <header class="home-topbar">
