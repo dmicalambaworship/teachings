@@ -1,0 +1,293 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageToggle from '../../components/LanguageToggle.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import { faithIrlChannel, faithIrlEpisodes, latestFaithIrlEpisode } from '../../data/podcast';
+
+const base = import.meta.env.BASE_URL;
+const logoPath = `${base}dmi-logo.jpg`;
+const latestEmbedUrl = `https://www.youtube-nocookie.com/embed/${latestFaithIrlEpisode.youtubeId}`;
+
+const episodeTranslations = Object.fromEntries(
+  faithIrlEpisodes.flatMap((episode) => [
+    [`${episode.id}Number`, episode.numberLabelFil],
+    [`${episode.id}Date`, episode.dateLabelFil],
+    [`${episode.id}Duration`, episode.durationFil],
+    [`${episode.id}Summary`, episode.summaryFil],
+    [`${episode.id}Alt`, episode.thumbnailAltFil],
+  ])
+);
+
+const translations: Record<string, string> = {
+  languageLabel: 'Wika',
+  languageAriaLabel: 'Wika ng pagbabasa',
+  navAria: 'Pangunahing navigation',
+  homeAria: 'Bumalik sa home page ng DMI Calamba City',
+  heroLogoAlt: 'Opisyal na logo ng Faith IRL Podcast',
+  heroEyebrow: 'Podcast · Faith in Real Life',
+  heroTagline: faithIrlChannel.taglineFil,
+  heroSpotify: 'Pakinggan sa Spotify',
+  heroYoutube: 'Panoorin sa YouTube',
+  heroFacebook: 'Bisitahin ang Facebook',
+  aboutEyebrow: 'Tungkol sa podcast',
+  aboutTitle: 'Tapat na usapan tungkol sa Diyos sa gitna ng totoong buhay.',
+  aboutBody1: faithIrlChannel.introFil,
+  aboutBody2:
+    'Nakaugat sa Calamba City, binibigyang-boses ng Faith IRL ang mga estudyante, pamilya, propesyonal, at lingkod ng Diyos na nagkukuwento kung paanong hinuhubog ng pananampalataya kay Jesus ang pagharap sa pag-aaral, paghilom, karera, pag-aasawa, at pang-araw-araw na pagtawag ng Diyos.',
+  channelCardTitle: 'Saan mapapanood at mapapakinggan',
+  channelLocationLabel: 'Lokasyon',
+  channelEmailLabel: 'Email',
+  channelPlatformsLabel: 'Mga opisyal na channel',
+  featuredEyebrow: 'Pinakabagong episode',
+  featuredLabel: 'Pinakabago',
+  featuredGuestsPrefix: 'Kasama sina',
+  featuredWatchYoutube: 'Panoorin sa YouTube',
+  featuredWatchFacebook: 'Panoorin sa Facebook',
+  featuredListenSpotify: 'Pakinggan sa Spotify',
+  featuredIframeTitle: 'Pinakabagong episode ng Faith IRL Podcast sa YouTube',
+  galleryEyebrow: 'Galeriya ng mga episode',
+  galleryTitle: 'Bawat episode mula una hanggang ngayon.',
+  galleryLead:
+    'Pumili ng kuwento sa ibaba—bawat episode ay may maikling buod mula sa Spotify at direktang link papunta sa YouTube at Spotify.',
+  guestsPrefix: 'Kasama si / sina',
+  actionYoutube: 'YouTube',
+  actionFacebook: 'Facebook',
+  actionSpotify: 'Spotify',
+  calloutEyebrow: 'Magpatuloy sa pakikinig',
+  calloutTitle: 'Sundan ang Faith IRL sa bawat bagong kuwento.',
+  calloutFollowFacebook: 'Sundan sa Facebook',
+  calloutSubscribeYoutube: 'Mag-subscribe sa YouTube',
+  calloutFollowSpotify: 'Sundan sa Spotify',
+  footerTagline: 'Nagkakaisa kay Jesus. Hinuhubog ng Kanyang Salita.',
+  ...episodeTranslations,
+};
+---
+
+<BaseLayout
+  title="Faith IRL Podcast | DMI Calamba City"
+  description={faithIrlChannel.introEn}
+  bodyClass="podcast-page"
+  socialImage={faithIrlChannel.ogImage}
+  socialImageAlt="Faith IRL Podcast — Faith in Real Life on Facebook, Instagram, YouTube, TikTok, and Spotify"
+  socialImageWidth={1280}
+  socialImageHeight={640}
+>
+  <header class="podcast-hero">
+    <nav class="study-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
+      <a class="brand-lockup" href={base} aria-label="Return to DMI Calamba City home" data-i18n-aria-label="homeAria">
+        <img src={logoPath} width="900" height="900" alt="" />
+        <span>DMI · Calamba City</span>
+      </a>
+      <LanguageToggle translations={translations} />
+    </nav>
+
+    <div class="podcast-hero-copy">
+      <picture>
+        <source srcset={faithIrlChannel.logoWebp} type="image/webp" />
+        <img
+          class="podcast-hero-logo"
+          src={faithIrlChannel.logoJpg}
+          width="900"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+          alt="Official Faith IRL Podcast logo"
+          data-i18n-alt="heroLogoAlt"
+        />
+      </picture>
+
+      <div>
+        <p class="eyebrow" data-i18n="heroEyebrow">Podcast · Faith in Real Life</p>
+        <h1>{faithIrlChannel.name}</h1>
+        <p class="podcast-hero-tagline" data-i18n="heroTagline">{faithIrlChannel.taglineEn}</p>
+        <div class="podcast-action-links">
+          <a href={faithIrlChannel.spotifyUrl} target="_blank" rel="noreferrer">
+            <span data-i18n="heroSpotify">Listen on Spotify</span> <span aria-hidden="true">↗</span>
+          </a>
+          <a href={faithIrlChannel.youtubeUrl} target="_blank" rel="noreferrer">
+            <span data-i18n="heroYoutube">Watch on YouTube</span> <span aria-hidden="true">↗</span>
+          </a>
+          <a href={faithIrlChannel.facebookUrl} target="_blank" rel="noreferrer">
+            <span data-i18n="heroFacebook">Visit on Facebook</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="podcast-content">
+    <section class="podcast-about" aria-labelledby="podcast-about-title">
+      <div class="podcast-about-copy">
+        <p class="section-number" data-i18n="aboutEyebrow">About the podcast</p>
+        <h2 id="podcast-about-title" data-i18n="aboutTitle">Honest conversations about God in real life.</h2>
+        <p data-i18n="aboutBody1">{faithIrlChannel.introEn}</p>
+        <p data-i18n="aboutBody2">
+          Rooted in Calamba City, Faith IRL brings together students, families, professionals, and church leaders to talk candidly about how trusting Jesus shapes school pressure, healing, career transitions, marriage, and everyday calling.
+        </p>
+      </div>
+
+      <aside class="podcast-channel-card" aria-labelledby="podcast-channel-title">
+        <h3 id="podcast-channel-title" data-i18n="channelCardTitle">Where to watch &amp; listen</h3>
+        <ul class="podcast-channel-meta">
+          <li>
+            <span data-i18n="channelLocationLabel">Location</span>
+            {faithIrlChannel.location}
+          </li>
+          <li>
+            <span data-i18n="channelEmailLabel">Email</span>
+            <a href={`mailto:${faithIrlChannel.email}`}>{faithIrlChannel.email}</a>
+          </li>
+          <li>
+            <span data-i18n="channelPlatformsLabel">Official channels</span>
+            Facebook · YouTube · Spotify · Instagram · TikTok
+          </li>
+        </ul>
+        <div class="podcast-channel-links">
+          <a href={faithIrlChannel.facebookUrl} target="_blank" rel="noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+          <a href={faithIrlChannel.youtubeUrl} target="_blank" rel="noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+          <a href={faithIrlChannel.spotifyUrl} target="_blank" rel="noreferrer">Spotify <span aria-hidden="true">↗</span></a>
+          <a href={faithIrlChannel.instagramUrl} target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href={faithIrlChannel.tiktokUrl} target="_blank" rel="noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="podcast-featured" aria-labelledby="podcast-featured-title">
+      <div class="video-embed">
+        <iframe
+          src={latestEmbedUrl}
+          title="Latest Faith IRL Podcast episode on YouTube"
+          data-i18n-aria-label="featuredIframeTitle"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="podcast-featured-copy">
+        <p class="section-number" data-i18n="featuredEyebrow">Latest episode</p>
+        <p class="podcast-featured-meta">
+          <span data-i18n="featuredLabel">Latest</span> ·{' '}
+          <span data-i18n={`${latestFaithIrlEpisode.id}Number`}>{latestFaithIrlEpisode.numberLabelEn}</span> ·{' '}
+          <time datetime={latestFaithIrlEpisode.date} data-i18n={`${latestFaithIrlEpisode.id}Date`}>
+            {latestFaithIrlEpisode.dateLabelEn}
+          </time>{' '}
+          · <span data-i18n={`${latestFaithIrlEpisode.id}Duration`}>{latestFaithIrlEpisode.durationEn}</span>
+        </p>
+        <h2 id="podcast-featured-title">{latestFaithIrlEpisode.title}</h2>
+        <p class="podcast-featured-guests">
+          <span data-i18n="featuredGuestsPrefix">With</span> {latestFaithIrlEpisode.guests}
+        </p>
+        <p class="podcast-featured-summary" data-i18n={`${latestFaithIrlEpisode.id}Summary`}>
+          {latestFaithIrlEpisode.summaryEn}
+        </p>
+        <div class="podcast-card-links">
+          <a href={latestFaithIrlEpisode.youtubeUrl} target="_blank" rel="noreferrer">
+            <span data-i18n="featuredWatchYoutube">Watch on YouTube</span> <span aria-hidden="true">↗</span>
+          </a>
+          {
+            latestFaithIrlEpisode.facebookUrl && (
+              <a href={latestFaithIrlEpisode.facebookUrl} target="_blank" rel="noreferrer">
+                <span data-i18n="featuredWatchFacebook">Watch on Facebook</span> <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+          <a href={latestFaithIrlEpisode.spotifyUrl} target="_blank" rel="noreferrer">
+            <span data-i18n="featuredListenSpotify">Listen on Spotify</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="podcast-gallery" aria-labelledby="podcast-gallery-title">
+      <header class="podcast-gallery-intro">
+        <div>
+          <p class="section-number" data-i18n="galleryEyebrow">Episode gallery</p>
+          <h2 id="podcast-gallery-title" data-i18n="galleryTitle">Every episode so far.</h2>
+        </div>
+        <p data-i18n="galleryLead">
+          Browse every conversation below—each card pairs a distilled Spotify summary with direct links to watch on YouTube or listen on Spotify.
+        </p>
+      </header>
+
+      <ol class="podcast-episode-grid">
+        {
+          faithIrlEpisodes.map((episode) => (
+            <li class="podcast-episode-item">
+              <article class="podcast-episode-card">
+                <picture>
+                  <source srcset={episode.thumbnailWebp} type="image/webp" />
+                  <img
+                    src={episode.thumbnailJpg ?? episode.thumbnailWebp}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    alt={episode.thumbnailAltEn}
+                    data-i18n-alt={`${episode.id}Alt`}
+                  />
+                </picture>
+                <header>
+                  <p class="podcast-episode-meta">
+                    <span data-i18n={`${episode.id}Number`}>{episode.numberLabelEn}</span> ·{' '}
+                    <time datetime={episode.date} data-i18n={`${episode.id}Date`}>
+                      {episode.dateLabelEn}
+                    </time>{' '}
+                    · <span data-i18n={`${episode.id}Duration`}>{episode.durationEn}</span>
+                  </p>
+                  <h3>{episode.title}</h3>
+                  <p class="podcast-episode-guests">
+                    <span data-i18n="guestsPrefix">With</span> {episode.guests}
+                  </p>
+                </header>
+                <p class="podcast-episode-summary" data-i18n={`${episode.id}Summary`}>
+                  {episode.summaryEn}
+                </p>
+                <footer class="podcast-card-links">
+                  <a href={episode.youtubeUrl} target="_blank" rel="noreferrer">
+                    <span data-i18n="actionYoutube">YouTube</span> <span aria-hidden="true">↗</span>
+                  </a>
+                  {episode.facebookUrl && (
+                    <a href={episode.facebookUrl} target="_blank" rel="noreferrer">
+                      <span data-i18n="actionFacebook">Facebook</span> <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  <a href={episode.spotifyUrl} target="_blank" rel="noreferrer">
+                    <span data-i18n="actionSpotify">Spotify</span> <span aria-hidden="true">↗</span>
+                  </a>
+                </footer>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="podcast-callout" aria-labelledby="podcast-callout-title">
+      <div>
+        <p class="section-number" data-i18n="calloutEyebrow">Keep listening</p>
+        <h2 id="podcast-callout-title" data-i18n="calloutTitle">Follow Faith IRL for every new conversation.</h2>
+      </div>
+      <div class="podcast-callout-actions">
+        <a href={faithIrlChannel.facebookUrl} target="_blank" rel="noreferrer">
+          <span data-i18n="calloutFollowFacebook">Follow on Facebook</span> <span aria-hidden="true">↗</span>
+        </a>
+        <a href={faithIrlChannel.youtubeUrl} target="_blank" rel="noreferrer">
+          <span data-i18n="calloutSubscribeYoutube">Subscribe on YouTube</span> <span aria-hidden="true">↗</span>
+        </a>
+        <a href={faithIrlChannel.spotifyUrl} target="_blank" rel="noreferrer">
+          <span data-i18n="calloutFollowSpotify">Follow on Spotify</span> <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href={base}>DMI Calamba City</a>
+    <div class="site-footer-actions">
+      <span data-i18n="footerTagline">Gathered around Jesus. Formed by his Word.</span>
+      <SocialLinks />
+    </div>
+  </footer>
+</BaseLayout>

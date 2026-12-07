@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import { faithIrlChannel, latestFaithIrlEpisode } from '../data/podcast';
 
 const base = import.meta.env.BASE_URL;
 const latestStudyPath = `${base}2026-12-06-remain-faithful/`;
@@ -23,6 +24,7 @@ const familyStudyPath = `${base}2026-08-16-altar-of-our-family/`;
 const obedienceStudyPath = `${base}2026-08-09-altar-of-obedience/`;
 const firstStudyPath = `${base}2026-08-02-altar-undivided-heart/`;
 const songsPath = `${base}songs/`;
+const podcastPath = `${base}podcast/`;
 const specialsPath = `${base}specials/`;
 const eventsPath = `${base}events/`;
 const logoPath = `${base}dmi-logo.jpg`;
@@ -67,6 +69,11 @@ const logoPath = `${base}dmi-logo.jpg`;
             <span class="study-link-title">Listen to our songs</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
+          <a class="study-link" href={podcastPath}>
+            <span class="study-link-label">Faith IRL Podcast · {latestFaithIrlEpisode.numberLabelEn}</span>
+            <span class="study-link-title">Watch &amp; listen to our podcast</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
           <a class="study-link" href={specialsPath}>
             <span class="study-link-label">Special resources</span>
             <span class="study-link-title">Dig Deep: Leaders Retreat Guides</span>
@@ -105,6 +112,69 @@ const logoPath = `${base}dmi-logo.jpg`;
           <a href="mailto:dmicalamba@gmail.com">dmicalamba@gmail.com <span aria-hidden="true">↗</span></a>
         </article>
       </div>
+    </section>
+
+    <section class="home-podcast" aria-labelledby="home-podcast-title">
+      <div class="home-podcast-intro">
+        <div class="home-podcast-brand">
+          <picture>
+            <source srcset={faithIrlChannel.logoWebp} type="image/webp" />
+            <img
+              src={faithIrlChannel.logoJpg}
+              width="900"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              alt="Faith IRL Podcast logo"
+            />
+          </picture>
+          <p class="section-number">Faith IRL · Faith in Real Life</p>
+        </div>
+        <h2 id="home-podcast-title">Real stories of faith beyond Sundays.</h2>
+        <p>{faithIrlChannel.introEn}</p>
+        <a class="home-podcast-cta" href={podcastPath}>
+          Explore all episodes <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <article class="home-podcast-latest">
+        <picture>
+          <source srcset={latestFaithIrlEpisode.thumbnailWebp} type="image/webp" />
+          <img
+            src={latestFaithIrlEpisode.thumbnailJpg}
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            alt={latestFaithIrlEpisode.thumbnailAltEn}
+          />
+        </picture>
+        <header>
+          <p class="podcast-meta">
+            Latest Episode · {latestFaithIrlEpisode.numberLabelEn} ·{' '}
+            <time datetime={latestFaithIrlEpisode.date}>{latestFaithIrlEpisode.dateLabelEn}</time> ·{' '}
+            {latestFaithIrlEpisode.durationEn}
+          </p>
+          <h3>{latestFaithIrlEpisode.title}</h3>
+          <p class="podcast-guests">With {latestFaithIrlEpisode.guests}</p>
+        </header>
+        <p>{latestFaithIrlEpisode.summaryEn}</p>
+        <footer class="podcast-action-links">
+          <a href={latestFaithIrlEpisode.youtubeUrl} target="_blank" rel="noreferrer">
+            Watch on YouTube <span aria-hidden="true">↗</span>
+          </a>
+          {
+            latestFaithIrlEpisode.facebookUrl && (
+              <a href={latestFaithIrlEpisode.facebookUrl} target="_blank" rel="noreferrer">
+                Watch on Facebook <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+          <a href={latestFaithIrlEpisode.spotifyUrl} target="_blank" rel="noreferrer">
+            Listen on Spotify <span aria-hidden="true">↗</span>
+          </a>
+        </footer>
+      </article>
     </section>
 
     <section class="home-studies" aria-labelledby="home-studies-title">
