@@ -13,6 +13,8 @@ const episodeTranslations = Object.fromEntries(
     [`${episode.id}Number`, episode.numberLabelFil],
     [`${episode.id}Date`, episode.dateLabelFil],
     [`${episode.id}Duration`, episode.durationFil],
+    [`${episode.id}Title`, episode.titleFil],
+    [`${episode.id}Guests`, episode.guestsFil],
     [`${episode.id}Summary`, episode.summaryFil],
     [`${episode.id}Alt`, episode.thumbnailAltFil],
   ])
@@ -24,35 +26,34 @@ const translations: Record<string, string> = {
   navAria: 'Pangunahing navigation',
   homeAria: 'Bumalik sa home page ng DMI Calamba City',
   heroLogoAlt: 'Opisyal na logo ng Faith IRL Podcast',
-  heroEyebrow: 'Podcast · Faith in Real Life',
+  heroEyebrow: 'Podcast · Pananampalataya sa Totoong Buhay',
   heroTagline: faithIrlChannel.taglineFil,
   heroSpotify: 'Pakinggan sa Spotify',
   heroYoutube: 'Panoorin sa YouTube',
   heroFacebook: 'Bisitahin ang Facebook',
   aboutEyebrow: 'Tungkol sa podcast',
-  aboutTitle: 'Tapat na usapan tungkol sa Diyos sa gitna ng totoong buhay.',
+  aboutTitle: 'Totoong usapan tungkol kay God sa gitna ng araw-araw na buhay.',
   aboutBody1: faithIrlChannel.introFil,
   aboutBody2:
-    'Nakaugat sa Calamba City, binibigyang-boses ng Faith IRL ang mga estudyante, pamilya, propesyonal, at lingkod ng Diyos na nagkukuwento kung paanong hinuhubog ng pananampalataya kay Jesus ang pagharap sa pag-aaral, paghilom, karera, pag-aasawa, at pang-araw-araw na pagtawag ng Diyos.',
+    'Mula sa Calamba City, pinagsasama-sama ng Faith IRL ang mga estudyante, pamilya, professionals, at church leaders para pag-usapan nang totoo kung paano tayo tinutulungan ng faith kay Jesus sa pressure ng school, healing, career decisions, marriage, at araw-araw na calling.',
   channelCardTitle: 'Saan mapapanood at mapapakinggan',
   channelLocationLabel: 'Lokasyon',
+  channelLocationValue: faithIrlChannel.locationFil,
   channelEmailLabel: 'Email',
   channelPlatformsLabel: 'Mga opisyal na channel',
   featuredEyebrow: 'Pinakabagong episode',
   featuredLabel: 'Pinakabago',
-  featuredGuestsPrefix: 'Kasama sina',
   featuredWatchYoutube: 'Panoorin sa YouTube',
   featuredWatchFacebook: 'Panoorin sa Facebook',
   featuredListenSpotify: 'Pakinggan sa Spotify',
   featuredIframeTitle: 'Pinakabagong episode ng Faith IRL Podcast sa YouTube',
-  galleryEyebrow: 'Galeriya ng mga episode',
-  galleryTitle: 'Bawat episode mula una hanggang ngayon.',
+  galleryEyebrow: 'Mga episode',
+  galleryTitle: 'Lahat ng episode hanggang ngayon.',
   galleryLead:
-    'Pumili ng kuwento sa ibaba—bawat episode ay may maikling buod mula sa Spotify at direktang link papunta sa YouTube at Spotify.',
-  guestsPrefix: 'Kasama si / sina',
-  actionYoutube: 'YouTube',
-  actionFacebook: 'Facebook',
-  actionSpotify: 'Spotify',
+    'Pumili ng episode sa ibaba—bawat card ay may maikling Taglish summary mula sa Spotify at direct links para mapanood sa YouTube o mapakinggan sa Spotify.',
+  actionYoutube: 'Panoorin sa YouTube',
+  actionFacebook: 'Panoorin sa Facebook',
+  actionSpotify: 'Pakinggan sa Spotify',
   calloutEyebrow: 'Magpatuloy sa pakikinig',
   calloutTitle: 'Sundan ang Faith IRL sa bawat bagong kuwento.',
   calloutFollowFacebook: 'Sundan sa Facebook',
@@ -131,7 +132,7 @@ const translations: Record<string, string> = {
         <ul class="podcast-channel-meta">
           <li>
             <span data-i18n="channelLocationLabel">Location</span>
-            {faithIrlChannel.location}
+            <strong class="podcast-channel-value" data-i18n="channelLocationValue">{faithIrlChannel.location}</strong>
           </li>
           <li>
             <span data-i18n="channelEmailLabel">Email</span>
@@ -156,7 +157,8 @@ const translations: Record<string, string> = {
       <div class="video-embed">
         <iframe
           src={latestEmbedUrl}
-          title="Latest Faith IRL Podcast episode on YouTube"
+          title="Faith IRL Podcast — YouTube"
+          aria-label="Latest Faith IRL Podcast episode on YouTube"
           data-i18n-aria-label="featuredIframeTitle"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -175,9 +177,9 @@ const translations: Record<string, string> = {
           </time>{' '}
           · <span data-i18n={`${latestFaithIrlEpisode.id}Duration`}>{latestFaithIrlEpisode.durationEn}</span>
         </p>
-        <h2 id="podcast-featured-title">{latestFaithIrlEpisode.title}</h2>
-        <p class="podcast-featured-guests">
-          <span data-i18n="featuredGuestsPrefix">With</span> {latestFaithIrlEpisode.guests}
+        <h2 id="podcast-featured-title" data-i18n={`${latestFaithIrlEpisode.id}Title`}>{latestFaithIrlEpisode.title}</h2>
+        <p class="podcast-featured-guests" data-i18n={`${latestFaithIrlEpisode.id}Guests`}>
+          {latestFaithIrlEpisode.guestsEn}
         </p>
         <p class="podcast-featured-summary" data-i18n={`${latestFaithIrlEpisode.id}Summary`}>
           {latestFaithIrlEpisode.summaryEn}
@@ -236,9 +238,9 @@ const translations: Record<string, string> = {
                     </time>{' '}
                     · <span data-i18n={`${episode.id}Duration`}>{episode.durationEn}</span>
                   </p>
-                  <h3>{episode.title}</h3>
-                  <p class="podcast-episode-guests">
-                    <span data-i18n="guestsPrefix">With</span> {episode.guests}
+                  <h3 data-i18n={`${episode.id}Title`}>{episode.title}</h3>
+                  <p class="podcast-episode-guests" data-i18n={`${episode.id}Guests`}>
+                    {episode.guestsEn}
                   </p>
                 </header>
                 <p class="podcast-episode-summary" data-i18n={`${episode.id}Summary`}>
@@ -246,15 +248,15 @@ const translations: Record<string, string> = {
                 </p>
                 <footer class="podcast-card-links">
                   <a href={episode.youtubeUrl} target="_blank" rel="noreferrer">
-                    <span data-i18n="actionYoutube">YouTube</span> <span aria-hidden="true">↗</span>
+                    <span data-i18n="actionYoutube">Watch on YouTube</span> <span aria-hidden="true">↗</span>
                   </a>
                   {episode.facebookUrl && (
                     <a href={episode.facebookUrl} target="_blank" rel="noreferrer">
-                      <span data-i18n="actionFacebook">Facebook</span> <span aria-hidden="true">↗</span>
+                      <span data-i18n="actionFacebook">Watch on Facebook</span> <span aria-hidden="true">↗</span>
                     </a>
                   )}
                   <a href={episode.spotifyUrl} target="_blank" rel="noreferrer">
-                    <span data-i18n="actionSpotify">Spotify</span> <span aria-hidden="true">↗</span>
+                    <span data-i18n="actionSpotify">Listen on Spotify</span> <span aria-hidden="true">↗</span>
                   </a>
                 </footer>
               </article>

@@ -1686,6 +1686,10 @@ strong {
   text-transform: uppercase;
 }
 
+.podcast-channel-value {
+  font-weight: 400;
+}
+
 .podcast-channel-links {
   display: flex;
   flex-wrap: wrap;
