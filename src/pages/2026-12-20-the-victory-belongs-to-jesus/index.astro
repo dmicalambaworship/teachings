@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageToggle from '../../components/LanguageToggle.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+const slug = '2026-12-20-the-victory-belongs-to-jesus';
+const pageURL = new URL(`${base}${slug}/`, Astro.site ?? Astro.url).toString();
+const cover = `${base}${slug}-cover.jpg`;
+const coverAlt = 'Until He Comes · The Victory Belongs to Jesus · Revelation 19–20';
+const qr = `${base}qr/${slug}.png`;
+const canvaPresentation = 'https://canva.link/8r887ubtg7zy3m6';
+const facebookVideo = 'https://www.facebook.com/DMICalamba/videos/1473140857742631';
+const translations = {
+  languageLabel: 'Wika',
+  languageAriaLabel: 'Wika ng pagbabasa',
+  coverLinkAria: 'Simulan ang Bible study na The Victory Belongs to Jesus',
+  coverAlt: 'Until He Comes · The Victory Belongs to Jesus · Pahayag 19–20',
+  navAria: 'Pangunahing navigation',
+  homeAria: 'Bumalik sa home page ng DMI Calamba City',
+  date: 'Linggo, 20 Disyembre 2026',
+  eyebrow: 'Until He Comes · Bible Study · Pahayag 19–20',
+  title: 'The Victory Belongs to Jesus',
+  subtitle: 'Pagbukas ng langit, sino ang nakikita mo? Ang namatay para sa ating mga kasalanan ang siyang babalik bilang Hari ng mga hari.',
+  heroVerse: 'Nakita kong bumukas ang langit. May puting kabayo, at ang sakay nito ay tinatawag na Tapat at Totoo. Matuwid Siyang humatol at makipagdigma.',
+  heroCitation: 'Pahayag 19:11 · Paraphrase para sa study',
+  summaryAria: 'Buod ng Bible study',
+  themeLabel: 'Tema',
+  theme: 'Babalik si Jesus nang may kaluwalhatian. Tatalunin Niya ang lahat ng kaaway at hahatulan nang matuwid ang mundo. May lakas tayo ng loob na harapin ang araw na iyon dahil ang Hukom natin ang atin ding Tagapagligtas.',
+  keyLabel: 'Mga susing talata',
+  keyTexts: 'Pahayag 19:1–21 · Ang pagbabalik ng Hari<br />Pahayag 20:1–10 · Ang pagkatalo ni Satanas<br />Pahayag 20:11–15 · Ang mga aklat at ang aklat ng buhay<br />Juan 5:24 · Mula sa kamatayan tungo sa buhay',
+  timeLabel: 'Tagal',
+  time: '40 minuto',
+  presentationLabel: 'Canva presentation',
+  presentationLink: 'Buksan ang mga slide',
+  serviceLabel: 'Sunday service',
+  serviceTime: 'Bahagi ng preaching sa recording (00:04:55–00:59:26)',
+  facebookLabel: 'Facebook Live',
+  facebookLink: 'Panoorin ang December 20 service sa Facebook',
+  discuss: 'Pag-usapan',
+  hopeTitle: 'Ano ang unang pumapasok sa isip mo kapag narinig mo ang “Revelation”?',
+  hope1: 'Kapag hindi mo pa napapanood ang pelikula, baka sabihin mo sa mga kaibigan mo, “Huwag kayong mag-spoil!” Pero salamat sa Panginoon, ipinaalam na Niya sa atin kung paano magtatapos ang lahat. Ang naiisip natin, ang halimaw, ang mga labanan, ang Armageddon. Pakinggan muna natin ang narinig ni Juan sa langit.',
+  hope2: 'Basahin natin nang malakas ang Pahayag 19:1–10. Bakit sumisigaw ng “Hallelujah” ang napakaraming tao? Sinagot ng Diyos ang daing ng Kanyang mga lingkod na pinatay. At may kasalan! Handa na ang mapapangasawa ng Kordero. Nang magpatirapa si Juan sa paanan ng anghel, itinuro siya nito sa Diyos na dapat sambahin. Kanino nakatuon ang mga mata natin pagbukas ng aklat na ito?',
+  hope3: 'Dumating na si Jesus at hinihintay natin ang pagbabalik Niya. Nasa atin ang Banal na Espiritu, pero nakikipaglaban pa rin tayo sa kasalanan at naglilibing pa rin tayo ng mga mahal natin sa buhay. Basahin ang Juan 17:14–18. Alam ni Jesus ang kapalit ng pagsunod sa Kanya. Habang isinusugo Niya tayo sa mundo, hiniling Niya sa Ama na ingatan tayo laban sa masama.',
+  hopeQuestion: 'Sa mga dahilan ng pagpupuri sa Pahayag 19:1–10, alin ang may kinalaman sa pinagdaraanan mo ngayon? Bakit?',
+  kingTitle: 'Babalik bilang Hari ang naglingkod sa atin',
+  kingVerse: 'Hinubad Niya ang Kanyang karangalan at nag-anyong alipin. Nagpakumbaba Siya at sumunod hanggang sa kamatayan sa krus.',
+  kingCitation: 'Filipos 2:7–8 · Paraphrase para sa study',
+  king1: 'Ngayong Pasko, isipin natin kung sino ang dumating sa mundo natin. Basahin ang Juan 1:1–3. Balikan natin ang simula ng lahat. Bago pa sumikat ang unang bituin, bago pa nagkaroon ng araw at gabi, naroon na si Jesus. Ang Salita ay kasama ng Diyos, at ang Salita ay Diyos. Nang magsalita ang Diyos at magkaroon ng liwanag, sa pamamagitan nino Niya ito nilikha? Sa pamamagitan ni Jesus! Lahat ng bagay ay nalikha sa pamamagitan Niya.',
+  kingHumility: 'At ang Salita ay nagkatawang-tao at namuhay kasama natin (Juan 1:14). Isipin ninyo ’yon. Ang lumikha ng panahon ay pumasok sa panahon natin. Alang-alang sa atin, nagbihis Siya ng kapakumbabaan. Paano Niya hinubad ang Kanyang karangalan? Basahin ulit ang Filipos 2:6–8. Habang nananatiling ganap na Diyos, nag-anyong alipin Siya. Naranasan Niya ang sakit at lungkot natin. Nagpakumbaba Siya hanggang sa mamatay sa krus para sa mga kasalanan natin.',
+  kingGlory: 'Ngayon, sabayan natin si Juan na tumingala habang bumubukas ang langit (Pahayag 19:11–16). Sino ang may suot ng maraming korona? Siya ring pinutungan natin ng koronang tinik. Babalik si Jesus sa buong kaluwalhatian Niya. Bago pa man nalikha ang mundo, taglay na Niya ang kaluwalhatiang iyon kasama ng Ama (Juan 17:5). Masasaksihan natin nang lubos ang Kanyang kaluwalhatian, kadakilaan at kapangyarihang taglay na Niya mula pa sa walang hanggan. At maghahari Siya magpakailanman.',
+  king2: 'Ang tawag ni Juan sa nakasakay sa kabayo ay ang Salita ng Diyos. Bawat haring nagtipon para labanan Siya ay sa Kanya rin nagmula. Saan nanggaling ang espada? Sa bibig Niya! Basahin ang Pahayag 19:19–21. Dinakip ang halimaw at ang huwad na propeta at inihagis sa lawa ng apoy. Sa kapangyarihan ng Kanyang salita, nalikha ang lahat. Sa isang salita rin Niya, bumagsak ang mga hukbo.',
+  kingQuestion: 'Ano ang ipinapakita ng pangalan ng nakasakay tungkol sa awtoridad ni Jesus? Aling utos Niya ang nahihirapan kang sundin?',
+  enemyTitle: 'Sino ang may hawak ng susi?',
+  enemy1: 'Basahin ang Pahayag 20:1–6. Bumaba ang isang anghel na may dalang susi at kadena. Iginapos nang isang libong taon ang dragon para hindi niya madaya ang mga bansa sa panahong iyon. Kahit ang maikling panahon ng paglaya niya ay itinakda na. Sino ang nagtatakda ng hangganan ng magagawa ng kaaway?',
+  enemy2: 'Tingnan natin ang mga trono. Sino ang mga naghaharing kasama ni Cristo? Sila mismo na pinatay dahil nagpatotoo sila tungkol kay Jesus at tumangging sumamba sa halimaw. Nakuha ng mga umusig sa kanila ang buhay nila. Pero walang kapangyarihan sa kanila ang ikalawang kamatayan.',
+  enemy3: 'Basahin ang mga talata 7–10. Isipin mo ang lahat ng paghahanda para sa huling paghihimagsik. Kasingdami ng buhangin sa dalampasigan ang tinipon ng kaaway. Pinalibutan nila ang minamahal na lungsod. Kung doon tayo titigil, nakakatakot talaga. Tapusin natin ang talata! Sa isang iglap, bumaba ang apoy mula sa langit at tinupok sila. Inihagis ang diyablo sa lawa ng apoy, kung saan naroon na ang halimaw at ang huwad na propeta, magpakailanman.',
+  enemyQuestion: 'Ano ang dating ng mga talata 4–6 sa isang church na may mga kapatid na pinapatay dahil sa pananampalataya? Paano natin mapapalakas ang loob ng isang nawalan ng mga kaibigan dahil sumunod siya kay Jesus?',
+  booksTitle: 'Pagbukas ng mga aklat',
+  booksVerse: 'Nakita ko ang mga patay, dakila at hamak, na nakatayo sa harap ng trono. Binuksan ang mga aklat at binuksan din ang isa pang aklat, ang aklat ng buhay.',
+  booksCitation: 'Pahayag 20:12 · Paraphrase para sa study',
+  books1: 'Basahin ang Pahayag 20:11–15. Naglaho ang lupa at langit sa harap ng nakaupo sa malaking puting trono. Ibinalik ng dagat ang mga patay nito. Ganoon din ang Kamatayan at Hades. Bawat isa sa atin ay mananagot sa Diyos sa ating ginawa. Isipin mo ang nawalan ng trabaho dahil may nagsinungaling. Ang laking ginhawa na alam ng Hukom ang buong katotohanan.',
+  books2: 'Ngayon, kumusta ang mga salita natin? “Biro lang naman.” Ilang beses na nating sinabi ’yan? Sabi ni Jesus, pananagutan natin kahit ang mga salitang binitiwan natin nang walang ingat (Mateo 12:34–37). Tingnan ninyo kung ano ang mga katabi ng malaswang biro sa sulat ni Pablo. Seksuwal na imoralidad at kasakiman! At ano ang ipapalit natin? Pasasalamat (Efeso 5:3–4).',
+  booksQuestion: 'Ayon kay Jesus, ano ang ibinubunyag ng mga salita natin tungkol sa puso natin? Balikan ang isang usapan kamakailan. Saang bahagi kaya mag-iiba ang takbo nito kung nagpasalamat tayo?',
+  lifeTitle: 'Paano ako makakaharap sa Hukom?',
+  lifeVerse: 'Ang nakikinig sa salita Ko at sumasampalataya sa nagsugo sa Akin ay may buhay na walang hanggan. Hindi na siya hahatulan kundi lumipat na siya mula sa kamatayan tungo sa buhay.',
+  lifeCitation: 'Juan 5:24 · Paraphrase para sa study',
+  life1: 'Kung pananagutan ko ang bawat salitang binitiwan ko nang walang ingat, may pag-asa pa ba ako? Balikan natin ang isa pang aklat. Ang sinumang wala ang pangalan sa aklat ng buhay ay ihahagis sa lawa ng apoy. Ito ang ikalawang kamatayan. Maipapasulat ko ba roon ang pangalan ko sa dami ng mabubuting gawa ko?',
+  life2: 'Ang mismong Jesus na nagsabing mananagot tayo sa bawat salita natin ang nag-aanyaya sa atin na pakinggan ang salita Niya. Basahin ulit ang Juan 5:24. Kailan magkakaroon ng buhay na walang hanggan ang sumasampalataya? Pansinin ang sinabi ni Jesus, “has passed.” Lumipat na siya mula sa kamatayan tungo sa buhay. Ngayon pa lang, may buhay na siyang walang hanggan!',
+  lifeBlood: 'Balikan natin ang unang aklat. Kung lahat ng ginawa ko ang nakasulat doon, pati ang bawat salitang nakasakit sa kapwa ko, paano ako papasa sa pamantayan ng kabanalan ng Diyos? Wala sa atin ang papasa. Pero ano ang ginawa ni Jesus para sa atin? Ibinuhos Niya ang Kanyang dugo sa krus. Sakop ka ng dugo ng Kordero. Bayad na ang lahat ng kasalanan mo.',
+  lifeVerdict: 'Nakuha ba ninyo ’yon? Lumipat ka na mula sa kamatayan tungo sa buhay. At ang hatol na dapat sana’y sa iyo? Nilampasan ka ng judgment. Lahat ’yan ay dahil kay Jesus. Kaya lumapit tayo sa Kanya, aminin natin ang ating mga kasalanan at magtiwala tayo sa Kanya. Kung sumasampalataya ka kay Jesus, ngayon pa lang, tiyak na ang hatol sa iyo. Ang Hukom mo mismo ang iyong Panginoon at Tagapagligtas.',
+  life3: 'Paano naman ang pagtulong mo kahit walang nag-utos sa iyo, ang sakripisyong walang nakapansin? Hindi sayang ang mga ’yon. Naaalala at gagantimpalaan ng Hari natin ang ginagawa natin para sa Kanya. Malaya tayong magmahal ng kapwa kahit walang magpasalamat.',
+  lifeQuestion: 'Aling mga salita sa Juan 5:24 ang ibabahagi mo sa taong takot sa paghuhukom? Paano binabago ng pangakong ito ang dahilan mo sa paggawa ng mabuti?',
+  responseSection: '06 · Isabuhay',
+  responseTitle: 'Pumili ng isang hakbang ng katapatan ngayong linggo',
+  responseIntro: 'Manahimik muna tayo sa harap ng Panginoon. Anong usapan o sino ang naalala mo habang binabasa natin ang Salita Niya?',
+  respond: 'Tumugon',
+  step1: 'Basahin nang malakas ang Juan 5:24. Sabihin kay Jesus kung ano ang kinatatakutan mo sa pagharap sa Kanya. Aminin ang kasalanan mo at magtiwala sa Kanya.',
+  step2: 'Kung nakasakit ka sa biro mo, humingi ng tawad nang hindi pinagtatanggol ang biro. Bago ka ulit mag-chat sa grupo, magpasalamat sa Diyos sa isang bagay na pinahahalagahan mo sa taong iyon.',
+  step3: 'Isipin ang isang kapitbahay na nangangailangan. Maglaan ng oras ngayong linggo para tumulong kahit walang ibang makaalam.',
+  prayerSection: '07 · Manalangin',
+  prayerTitle: 'Panginoong Jesus, turuan Mo kaming magtiwala sa salita Mo',
+  prayer: 'Panginoong Jesus, alam Mo ang bawat sinabi namin at lahat ng nasa puso namin. Patawarin Mo kami sa mga panahong ginawa naming katatawanan ang kapwa namin. Salamat at pinasan Mo ang mga kasalanan namin sa krus. Punuin Mo ng pasasalamat ang aming mga bibig. Bigyan Mo kami ng tapang na magpatotoo tungkol sa Iyo kahit may kapalit. Ituon Mo sa Iyo ang aming mga mata hanggang sa pagbabalik Mo. Amen.',
+  takeawayAria: 'Pangunahing aral ng Bible study',
+  takeawayLabel: 'Baunin ito',
+  takeaway: 'Kay Jesus ang tagumpay. Hindi natin kailangang matakot sa hinaharap dahil ang Hukom mismo ang ating Panginoon at Tagapagligtas.',
+  shareLabel: 'Ibahagi ang study',
+  shareTitle: 'Buksan sa ibang device',
+  shareBody: 'I-scan o i-download ang QR code para direktang mabuksan itong Bible study.',
+  downloadQr: 'I-download ang QR code',
+  qrLinkAria: 'Buksan itong Bible study',
+  qrAlt: 'QR code para sa Bible study na The Victory Belongs to Jesus',
+  scriptureNotice: 'Mga paraphrase para sa study ang mga sipi ng Kasulatan. Basahin ang buong Pahayag 19–20 kasama ang Juan 1:1–3, 5:24 at 17:14–18, Filipos 2:6–8, Mateo 12:34–37 at Efeso 5:3–4.',
+  footerTagline: 'Nagkakaisa kay Jesus. Hinuhubog ng Kanyang Salita.',
+};
+---
+
+<BaseLayout
+  title="The Victory Belongs to Jesus: Until He Comes | DMI Calamba City"
+  description="Study Revelation 19–20 together. See how Jesus defeats evil, judges with justice and gives us confidence to face the future."
+  bodyClass="study-page"
+  socialImage={cover}
+  socialImageAlt={coverAlt}
+  socialImageWidth={2400}
+  socialImageHeight={1350}
+>
+  <a class="study-cover" href="#study" aria-label="Begin the The Victory Belongs to Jesus Bible study" data-i18n-aria-label="coverLinkAria">
+    <picture>
+      <source srcset={`${base}${slug}-cover-1280.webp 1280w, ${base}${slug}-cover-2400.webp 2400w`} sizes="100vw" type="image/webp" />
+      <img src={cover} width="2400" height="1350" alt={coverAlt} data-i18n-alt="coverAlt" decoding="async" fetchpriority="high" />
+    </picture>
+  </a>
+
+  <header class="study-hero" id="study">
+    <nav class="study-nav" aria-label="Primary navigation" data-i18n-aria-label="navAria">
+      <a class="brand-lockup" href={base} aria-label="Return to DMI Calamba City home" data-i18n-aria-label="homeAria">
+        <img src={`${base}dmi-logo.jpg`} width="900" height="900" alt="" />
+        <span>DMI · Calamba City</span>
+      </a>
+      <LanguageToggle translations={translations} />
+      <time class="study-date" datetime="2026-12-20" data-i18n="date">Sunday, 20 December 2026</time>
+    </nav>
+    <div class="study-hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">Until He Comes · Bible Study · Revelation 19–20</p>
+      <h1 data-i18n="title">The Victory Belongs to Jesus</h1>
+      <p class="study-subtitle" data-i18n="subtitle">When heaven opens, who do you see? The One who died for our sins is coming back as King of kings.</p>
+    </div>
+    <blockquote class="hero-scripture">
+      <p lang="en" data-i18n="heroVerse" data-i18n-lang>I saw heaven open, and there was a white horse. Its rider is called Faithful and True. He judges and makes war in righteousness.</p>
+      <cite lang="en" data-i18n="heroCitation" data-i18n-lang>Revelation 19:11 · Study paraphrase</cite>
+    </blockquote>
+  </header>
+
+  <main class="study-content">
+    <aside class="study-aside" aria-label="Study summary" data-i18n-aria-label="summaryAria">
+      <div><span class="aside-label" data-i18n="themeLabel">Theme</span><p data-i18n="theme">Jesus will return in glory, defeat every enemy and judge the world justly. We can face that day with confidence because our Judge is also our Savior.</p></div>
+      <div><span class="aside-label" data-i18n="keyLabel">Key texts</span><p data-i18n="keyTexts">Revelation 19:1–21 · The returning King<br />Revelation 20:1–10 · Satan’s defeat<br />Revelation 20:11–15 · The books and the book of life<br />John 5:24 · From death to life</p></div>
+      <div><span class="aside-label" data-i18n="timeLabel">Time</span><p data-i18n="time">40 minutes</p></div>
+      <div><span class="aside-label" data-i18n="presentationLabel">Canva presentation</span><a href={canvaPresentation} target="_blank" rel="noreferrer" data-i18n="presentationLink">Open the slides</a></div>
+      <div><span class="aside-label" data-i18n="serviceLabel">Sunday service</span><p data-i18n="serviceTime">Sermon segment in the recording (00:04:55–00:59:26)</p></div>
+      <div><span class="aside-label" data-i18n="facebookLabel">Facebook Live</span><a href={facebookVideo} target="_blank" rel="noreferrer" data-i18n="facebookLink">Watch the December 20 service on Facebook</a></div>
+    </aside>
+
+    <article class="study-article">
+      <section aria-labelledby="hope-title">
+        <p class="section-number">01</p>
+        <h2 id="hope-title" data-i18n="hopeTitle">What comes to mind when you hear “Revelation”?</h2>
+        <p data-i18n="hope1">When you haven’t seen a movie yet, you probably tell your friends, “Don’t spoil the ending!” But aren’t you glad the Lord has already told us how this story ends? We think of the beast, the battles, Armageddon. Let’s listen first to what John hears in heaven.</p>
+        <p data-i18n="hope2">Read Revelation 19:1–10 aloud. Why does the crowd cry out, “Hallelujah”? God has answered the cry of His servants whose blood was shed. And a wedding is coming! The Lamb’s bride has made herself ready. When John falls at the angel’s feet, the angel directs him to worship God. Where do our eyes go when we open this book?</p>
+        <p data-i18n="hope3">We live between the two comings of Jesus. We have the Holy Spirit, yet we still struggle with sin and bury people we love. Read John 17:14–18. Jesus knew what it would cost us to belong to Him. He asked the Father to guard us from the evil one as He sent us into the world.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="hopeQuestion">Which reason for worship in Revelation 19:1–10 speaks to something you’re going through today? Why?</p></div>
+      </section>
+
+      <section aria-labelledby="king-title">
+        <p class="section-number">02</p>
+        <h2 id="king-title" data-i18n="kingTitle">The Servant returns as King</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="kingVerse" data-i18n-lang>He emptied Himself by taking the form of a servant. He humbled Himself and obeyed even to the point of dying on a cross.</p>
+          <cite lang="en" data-i18n="kingCitation" data-i18n-lang>Philippians 2:7–8 · Study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="king1">This Christmas, think about who came into our world. Read John 1:1–3. Go back as far as you can imagine, before the first star shone, before there was even a beginning to our days. Jesus was already there. The Word was with God, and the Word was God. When God spoke and light came into being, through whom did He create it? Through Jesus! Everything that exists came into being through Him.</p>
+        <p data-i18n="kingHumility">And the Word became flesh and lived among us (John 1:14). Can you imagine it? The One who made time entered it. For our sake He clothed Himself in humility. How did He empty Himself? Read Philippians 2:6–8 again. Even as He remained fully God, He took the place of a servant. He knew our pain and sorrow, and He humbled Himself all the way to the cross to die for our sins.</p>
+        <p data-i18n="kingGlory">Now look up with John as heaven opens (Revelation 19:11–16). Whose head wears those many crowns? The very One we crowned with thorns. Jesus is coming back in the full weight of His glory. Before the world existed, He shared that glory with the Father (John 17:5). All the glory, majesty and power that have been His from eternity will be in full view, and He will reign forever.</p>
+        <p data-i18n="king2">John calls the rider the Word of God. Every king who gathers to fight Him owes his very existence to Him. Where does the sword come from? His mouth! Read Revelation 19:19–21. The beast and the false prophet are seized and thrown into the lake of fire. The Word through whom all things were made speaks, and the armies fall.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="kingQuestion">What does the rider’s name tell us about the authority of Jesus? Which word of His have you been reluctant to obey?</p></div>
+      </section>
+
+      <section aria-labelledby="enemy-title">
+        <p class="section-number">03</p>
+        <h2 id="enemy-title" data-i18n="enemyTitle">Who holds the key?</h2>
+        <p data-i18n="enemy1">Read Revelation 20:1–6. An angel comes down with a key and a chain. The dragon who deceived the nations is bound for a thousand years so that he cannot deceive them during that time. Even the short time of his release is set for him. Who decides how far the enemy can go?</p>
+        <p data-i18n="enemy2">Now look at the thrones. Whom do you see reigning with Christ? The very people who lost their lives for bearing witness to Jesus and refusing to worship the beast. Their persecutors could take their lives. But the second death has no power over them.</p>
+        <p data-i18n="enemy3">Read verses 7–10. Imagine all the preparations for that last rebellion. The enemy gathers an army as countless as the sand on the shore. They surround the beloved city. If we stop there, we’ll be terrified. Finish the verse! In a moment, fire comes down from heaven and consumes them. The devil joins the beast and the false prophet in the lake of fire forever.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="enemyQuestion">What would verses 4–6 mean to a church losing people to persecution? How could we encourage someone who has lost friends for following Jesus?</p></div>
+      </section>
+
+      <section aria-labelledby="books-title">
+        <p class="section-number">04</p>
+        <h2 id="books-title" data-i18n="booksTitle">When the books are opened</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="booksVerse" data-i18n-lang>I saw the dead, great and small, standing before the throne. Books were opened, and another book was opened, the book of life.</p>
+          <cite lang="en" data-i18n="booksCitation" data-i18n-lang>Revelation 20:12 · Study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="books1">Read Revelation 20:11–15. Earth and sky flee from the One on the great white throne. The sea gives up its dead. So do Death and Hades. Every one of us will answer to God for what we have done. Think of someone who lost a job because another person lied. What a comfort to know that the Judge knows the whole truth.</p>
+        <p data-i18n="books2">Now let’s ask about our own words. “I was only joking.” How often have we said that? Jesus says we will give account even for careless words (Matthew 12:34–37). Look at the company Paul puts crude joking in. Right there alongside sexual immorality and greed! And what does he ask us to put in its place? Thanksgiving (Ephesians 5:3–4).</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="booksQuestion">What does Jesus say our words reveal about our hearts? Think of a recent conversation. Where could thanksgiving have changed its direction?</p></div>
+      </section>
+
+      <section aria-labelledby="life-title">
+        <p class="section-number">05</p>
+        <h2 id="life-title" data-i18n="lifeTitle">How can I face the Judge?</h2>
+        <blockquote class="verse-card">
+          <p lang="en" data-i18n="lifeVerse" data-i18n-lang>Whoever hears My word and believes the One who sent Me has eternal life. That person does not come into judgment but has already passed from death to life.</p>
+          <cite lang="en" data-i18n="lifeCitation" data-i18n-lang>John 5:24 · Study paraphrase</cite>
+        </blockquote>
+        <p data-i18n="life1">If I must answer for every careless word, what hope do I have? Look again at the other book. Anyone whose name is missing from the book of life is thrown into the lake of fire. This is the second death. Can I get my name written there by piling up enough good deeds?</p>
+        <p data-i18n="life2">The same Jesus who calls us to account for our words invites us to listen to His. Read John 5:24 again. When does the believer receive eternal life? Listen to those two words, “has passed.” The one who hears and believes has already crossed over from death to life. Eternal life begins now!</p>
+        <p data-i18n="lifeBlood">Go back to that first book. If everything I’ve done is written there, down to every word I’ve spoken that hurt someone, how could I ever measure up to the holiness of God? None of us could. So what did Jesus do for us? He shed His blood on the cross. The blood of the Lamb covers you. He has paid for every one of your sins.</p>
+        <p data-i18n="lifeVerdict">Do you see it? You have passed from death to life. And the judgment you deserved? It has passed over you. All because of Jesus. So let’s come to Him, confess our sins and put our faith in Him. If you believe in Jesus, your verdict is already settled. The Judge Himself is your Lord and Savior.</p>
+        <p data-i18n="life3">So what about the help you gave without being asked, the sacrifice nobody acknowledged? None of it is wasted. Our King remembers and rewards what we do for Him. We’re free to love our neighbor even when no one says thank you.</p>
+        <div class="discussion-prompt"><span data-i18n="discuss">Discuss</span><p data-i18n="lifeQuestion">Which words in John 5:24 would you share with someone afraid of judgment? How does that promise change your reason for doing good?</p></div>
+      </section>
+
+      <section class="response-section" aria-labelledby="response-title">
+        <p class="section-number" data-i18n="responseSection">06 · Put it into practice</p>
+        <h2 id="response-title" data-i18n="responseTitle">Take one faithful step this week</h2>
+        <p data-i18n="responseIntro">Let’s pause before the Lord. Which conversation or person came to mind as we read His Word?</p>
+        <ol class="response-steps">
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step1">Read John 5:24 aloud. Tell Jesus what you fear about facing Him. Confess your sin and put your trust in Him.</p></li>
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step2">If your joke hurt someone, ask their forgiveness without defending the joke. Before your next group chat, thank God for something specific about that person.</p></li>
+          <li><span data-i18n="respond">Respond</span><p data-i18n="step3">Think of a neighbor who needs help. Make time this week to meet one need, even if no one else finds out.</p></li>
+        </ol>
+      </section>
+
+      <section class="closing-prayer" aria-labelledby="prayer-title">
+        <p class="section-number" data-i18n="prayerSection">07 · Pray</p>
+        <h2 id="prayer-title" data-i18n="prayerTitle">Lord Jesus, teach us to trust Your word</h2>
+        <p data-i18n="prayer">Lord Jesus, You know every word we have spoken and everything in our hearts. Forgive us for the times we have laughed at someone else’s expense. Thank You for bearing our sins on the cross. Fill our mouths with thanksgiving. Give us courage to bear witness to You even when it costs us. Keep our eyes on You until You come. Amen.</p>
+      </section>
+
+      <section class="takeaway" aria-label="Study takeaway" data-i18n-aria-label="takeawayAria">
+        <span data-i18n="takeawayLabel">Take this with you</span>
+        <p data-i18n="takeaway">The victory belongs to Jesus. We can face the future without fear because the Judge Himself is our Lord and Savior.</p>
+      </section>
+
+      <section class="qr-section" aria-labelledby="share-title">
+        <div>
+          <p class="section-number" data-i18n="shareLabel">Share the study</p>
+          <h2 id="share-title" data-i18n="shareTitle">Open on another device</h2>
+          <p data-i18n="shareBody">Scan or download the QR code to open this Bible study directly.</p>
+          <a class="text-link" href={qr} download={`dmi-${slug}-qr.png`} data-i18n="downloadQr">Download QR code</a>
+        </div>
+        <a class="qr-card" href={pageURL} aria-label="Open this Bible study" data-i18n-aria-label="qrLinkAria">
+          <img src={qr} width="720" height="720" alt="QR code for the The Victory Belongs to Jesus Bible study" data-i18n-alt="qrAlt" />
+        </a>
+      </section>
+      <p class="scripture-notice" lang="en" data-i18n="scriptureNotice" data-i18n-lang>Scripture excerpts are study paraphrases. Read Revelation 19–20 in full alongside John 1:1–3, 5:24 and 17:14–18, Philippians 2:6–8, Matthew 12:34–37 and Ephesians 5:3–4.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a href={base}>DMI Calamba City</a>
+    <div class="site-footer-actions"><span data-i18n="footerTagline">Gathered around Jesus. Formed by his Word.</span><SocialLinks /></div>
+  </footer>
+</BaseLayout>
